@@ -172,7 +172,7 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                             label: 'Instagram',
                             href: data.contact.instagram || '#',
                             icon: FaInstagram,
-                            bg: 'bg-[#e1306c] hover:brightness-110',
+                            bg: 'bg-[#be185d] hover:brightness-110',
                         },
                         {
                             name: 'GitHub',
@@ -202,7 +202,7 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                                     } ${item.bg}`}
                             >
                                 <item.icon size={20} aria-hidden="true" />
-                                <span className="text-[10px] font-mono uppercase tracking-wider opacity-85">
+                                <span className="text-[10px] font-mono uppercase tracking-wider text-white">
                                     {item.name}
                                 </span>
                             </a>

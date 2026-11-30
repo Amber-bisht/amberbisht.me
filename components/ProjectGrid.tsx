@@ -23,6 +23,7 @@ function ProjectActions({ project, align }: { project: ProjectItem; align: 'left
           href={project.live}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`Live demo of ${project.title}`}
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-neutral-950 hover:bg-zinc-200 text-xs font-semibold transition-colors"
         >
           <span>Live</span>
@@ -34,6 +35,7 @@ function ProjectActions({ project, align }: { project: ProjectItem; align: 'left
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`Source code for ${project.title}`}
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors"
         >
           <Github size={13} aria-hidden="true" />
@@ -45,6 +47,7 @@ function ProjectActions({ project, align }: { project: ProjectItem; align: 'left
           href={project.youtube}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`Video demo of ${project.title}`}
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600/80 hover:bg-red-600 text-white text-xs font-semibold transition-colors"
         >
           <Youtube size={13} aria-hidden="true" />

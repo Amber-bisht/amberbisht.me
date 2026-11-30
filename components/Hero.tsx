@@ -110,9 +110,10 @@ const Hero = ({ data }: HeroProps) => {
             src="/hero-portrait.webp"
             alt={data.about.name}
             fill
-            sizes="(max-width: 768px) 288px, 370px"
+            sizes="(max-width: 768px) 256px, 370px"
             className="object-contain object-bottom drop-shadow-[0_12px_32px_rgba(0,0,0,0.85)]"
             priority
+            fetchPriority="high"
           />
         </div>
 
