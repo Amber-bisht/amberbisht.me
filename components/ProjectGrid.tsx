@@ -14,98 +14,202 @@ export interface ProjectItem {
   youtube?: string;
 }
 
-export default function ProjectGrid({ projects }: { projects: ProjectItem[] }) {
+function ProjectActions({ project, align }: { project: ProjectItem; align: 'left' | 'right' }) {
+  if (!project.live && !project.github && !project.youtube) return null;
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      {projects.map((project, index) => {
-        const row = Math.floor(index / 2);
-        const imageFirst = row % 2 === 0;
+    <div className={`flex flex-wrap items-center gap-2 ${align === 'right' ? 'justify-end' : 'justify-start'}`}>
+      {project.live && (
+        <a
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-neutral-950 hover:bg-zinc-200 text-xs font-semibold transition-colors"
+        >
+          <span>Live</span>
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      )}
+      {project.github && (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors"
+        >
+          <Github size={13} aria-hidden="true" />
+          <span>Code</span>
+        </a>
+      )}
+      {project.youtube && (
+        <a
+          href={project.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600/80 hover:bg-red-600 text-white text-xs font-semibold transition-colors"
+        >
+          <Youtube size={13} aria-hidden="true" />
+          <span>Video</span>
+        </a>
+      )}
+    </div>
+  );
+}
 
+function TechBadges({ technologies }: { technologies: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {(technologies || []).slice(0, 5).map((tech) => {
+        const { icon: Icon, color } = getTechIcon(tech);
         return (
-          <div
-            key={project.slug}
-            className={`group bg-neutral-900/50 border border-white/10 hover:border-white/20 rounded-3xl p-4 sm:p-5 flex flex-col ${
-              imageFirst ? 'sm:flex-row' : 'sm:flex-row-reverse'
-            } items-stretch gap-5 transition-colors`}
+          <span
+            key={tech}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/5 text-[11px] text-zinc-300"
           >
-            {/* Free-sized Image */}
-            <div className="sm:w-[46%] shrink-0 rounded-2xl overflow-hidden bg-neutral-950 border border-white/10 flex items-center justify-center">
-              <Image
-                src={project.image || 'https://placehold.co/800x500/1a1a1a/FFF?text=Project'}
-                alt={project.title}
-                width={800}
-                height={500}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 300px"
-                className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                priority={index < 2}
-              />
-            </div>
-
-            {/* Title, Desc, Tech & Links */}
-            <div className="flex-1 flex flex-col justify-between py-1 min-w-0">
-              <div>
-                <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2">
-                  {project.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3 mb-4">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {(project.technologies || []).slice(0, 4).map((tech) => {
-                    const { icon: Icon, color } = getTechIcon(tech);
-                    return (
-                      <span
-                        key={tech}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/5 text-[11px] text-zinc-300"
-                      >
-                        {Icon && <Icon style={{ color }} className="text-xs" aria-hidden="true" />}
-                        {tech}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 pt-2">
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-neutral-950 hover:bg-zinc-200 text-xs font-semibold transition-colors"
-                  >
-                    <span>Live</span>
-                    <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                )}
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors"
-                  >
-                    <Github size={13} aria-hidden="true" />
-                    <span>Code</span>
-                  </a>
-                )}
-                {project.youtube && (
-                  <a
-                    href={project.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600/80 hover:bg-red-600 text-white text-xs font-semibold transition-colors"
-                  >
-                    <Youtube size={13} aria-hidden="true" />
-                    <span>Video</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
+            {Icon && <Icon style={{ color }} className="text-xs" aria-hidden="true" />}
+            {tech}
+          </span>
         );
       })}
+    </div>
+  );
+}
+
+function InterlockingPair({
+  top,
+  bottom,
+  priorityTop = false,
+}: {
+  top: ProjectItem;
+  bottom?: ProjectItem;
+  priorityTop?: boolean;
+}) {
+  if (!bottom) {
+    return (
+      <div className="p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start">
+        <div className="sm:w-[46%] shrink-0 rounded-2xl overflow-hidden bg-neutral-950 border border-white/10">
+          <Image
+            src={top.image || 'https://placehold.co/800x500/1a1a1a/FFF?text=Project'}
+            alt={top.title}
+            width={800}
+            height={500}
+            sizes="(max-width: 640px) 100vw, 300px"
+            className="w-full h-auto object-contain"
+            priority={priorityTop}
+          />
+        </div>
+        <div className="flex-1 min-w-0 flex flex-col justify-between gap-4">
+          <div>
+            <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2">
+              {top.title}
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-3">{top.description}</p>
+            <TechBadges technologies={top.technologies} />
+          </div>
+          <ProjectActions project={top} align="right" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-[46%_54%]">
+      {/* Top-Left: Top Project Image */}
+      <div className="sm:col-start-1 sm:row-start-1 p-5 sm:pr-3 sm:pb-4 border-b border-white/10 flex items-start">
+        <div className="w-full rounded-2xl overflow-hidden bg-neutral-950 border border-white/10">
+          <Image
+            src={top.image || 'https://placehold.co/800x500/1a1a1a/FFF?text=Project'}
+            alt={top.title}
+            width={800}
+            height={500}
+            sizes="(max-width: 640px) 100vw, 280px"
+            className="w-full h-auto object-contain"
+            priority={priorityTop}
+          />
+        </div>
+      </div>
+
+      {/* Top-Right (spans rows 1-2): Top Project Title, Desc, Tech, Actions */}
+      <div className="sm:col-start-2 sm:row-start-1 sm:row-span-2 p-5 sm:pl-4 border-b border-white/10 relative flex flex-col justify-between gap-4">
+        {/* Vertical step divider in the overlap zone */}
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute left-0 bottom-0 top-[42%] w-px bg-white/10"
+        />
+        <div>
+          <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2">
+            {top.title}
+          </h3>
+          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-3">{top.description}</p>
+          <TechBadges technologies={top.technologies} />
+        </div>
+        <ProjectActions project={top} align="right" />
+      </div>
+
+      {/* Bottom-Left (spans rows 2-3): Bottom Project Title, Desc, Tech, Actions */}
+      <div className="sm:col-start-1 sm:row-start-2 sm:row-span-2 p-5 sm:pr-4 flex flex-col justify-between gap-4">
+        <div>
+          <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2">
+            {bottom.title}
+          </h3>
+          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-3">{bottom.description}</p>
+          <TechBadges technologies={bottom.technologies} />
+        </div>
+        <ProjectActions project={bottom} align="left" />
+      </div>
+
+      {/* Bottom-Right (row 3): Bottom Project Image */}
+      <div className="sm:col-start-2 sm:row-start-3 p-5 sm:pl-3 sm:pt-4 flex items-end">
+        <div className="w-full rounded-2xl overflow-hidden bg-neutral-950 border border-white/10">
+          <Image
+            src={bottom.image || 'https://placehold.co/800x500/1a1a1a/FFF?text=Project'}
+            alt={bottom.title}
+            width={800}
+            height={500}
+            sizes="(max-width: 640px) 100vw, 280px"
+            className="w-full h-auto object-contain"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ProjectGrid({ projects }: { projects: ProjectItem[] }) {
+  // Group into blocks of up to 4 projects: left column [0, 2], right column [1, 3]
+  const blocks: { leftTop: ProjectItem; leftBottom?: ProjectItem; rightTop?: ProjectItem; rightBottom?: ProjectItem }[] = [];
+
+  for (let i = 0; i < projects.length; i += 4) {
+    blocks.push({
+      leftTop: projects[i],
+      rightTop: projects[i + 1],
+      leftBottom: projects[i + 2],
+      rightBottom: projects[i + 3],
+    });
+  }
+
+  return (
+    <div className="space-y-6">
+      {blocks.map((block, bIdx) => (
+        <div
+          key={block.leftTop.slug}
+          className="bg-neutral-900/40 border border-white/10 rounded-3xl overflow-hidden"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+            <InterlockingPair
+              top={block.leftTop}
+              bottom={block.leftBottom}
+              priorityTop={bIdx === 0}
+            />
+            {block.rightTop && (
+              <InterlockingPair
+                top={block.rightTop}
+                bottom={block.rightBottom}
+                priorityTop={bIdx === 0}
+              />
+            )}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
