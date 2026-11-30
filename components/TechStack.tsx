@@ -230,7 +230,7 @@ const TechStack = ({ data }: TechStackProps) => {
         const sortedItems = [...items].sort((a, b) => (a.blur === b.blur ? 0 : a.blur ? 1 : -1));
 
         return (
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2">
                 {sortedItems.map((tech) => {
                     const techData = IconData[tech.icon] || { icon: FaCode, color: "#000000" };
                     const Icon = techData.icon;
@@ -238,10 +238,49 @@ const TechStack = ({ data }: TechStackProps) => {
                     return (
                         <div
                             key={tech.name}
-                            className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 relative ${tech.blur ? 'opacity-40 grayscale blur-[1px]' : ''}`}
+                            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 transition-colors relative ${tech.blur ? 'opacity-40 grayscale blur-[1px]' : ''}`}
                         >
                             <Icon
-                                className={`text-lg ${techData.className || ''}`}
+                                className={`text-sm ${techData.className || ''}`}
+                                style={{ color: techData.color || undefined }}
+                                aria-hidden="true"
+                            />
+                            <span className="text-xs font-medium tracking-wide text-gray-200 whitespace-nowrap">
+                                {tech.name}
+                            </span>
+
+                            {tech.status && (
+                                <span className="absolute -top-1 -right-1 bg-makima-red text-white text-[7px] px-1 py-0.5 rounded-full font-bold uppercase tracking-tighter z-10">
+                                    {tech.status}
+                                </span>
+                            )}
+                        </div>
+                    );
+                })}
+            </div>
+        );
+    };
+
+    const renderInlineSection = (title: string, items: any[]) => {
+        const sortedItems = [...items].sort((a, b) => (a.blur === b.blur ? 0 : a.blur ? 1 : -1));
+
+        return (
+            <div className="relative z-10 flow-root">
+                <div className="float-left mr-4 h-[26px] flex items-center gap-2">
+                    <div className="w-1 h-4 bg-makima-red rounded-full" />
+                    <h3 className="text-sm md:text-base font-bold text-white tracking-tight uppercase whitespace-nowrap leading-none">{title}</h3>
+                </div>
+                {sortedItems.map((tech) => {
+                    const techData = IconData[tech.icon] || { icon: FaCode, color: "#000000" };
+                    const Icon = techData.icon;
+
+                    return (
+                        <div
+                            key={tech.name}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 mr-2 mb-2 rounded-lg border border-white/10 bg-white/5 transition-colors align-top relative ${tech.blur ? 'opacity-40 grayscale blur-[1px]' : ''}`}
+                        >
+                            <Icon
+                                className={`text-sm ${techData.className || ''}`}
                                 style={{ color: techData.color || undefined }}
                                 aria-hidden="true"
                             />
@@ -262,43 +301,31 @@ const TechStack = ({ data }: TechStackProps) => {
     };
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
-            {/* Full Stack Card - TOP FULL WIDTH */}
-            <div className="md:col-span-12 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 md:p-8 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-makima-red/5 blur-[80px] rounded-full pointer-events-none -mr-16 -mt-16" />
-
-                <div className="relative z-10">
-                    <div className="flex items-center gap-2 mb-6">
-                        <div className="w-1.5 h-6 bg-makima-red rounded-full" />
-                        <h3 className="text-xl font-bold text-white tracking-tight uppercase">Full Stack</h3>
-                    </div>
-                    {renderTechGrid(data.fullStack)}
+        <div className="bg-neutral-900/30 border border-white/10 rounded-3xl p-3 md:p-4">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+                {/* Full Stack Card - TOP FULL WIDTH */}
+                <div className="md:col-span-12 bg-neutral-900/70 border border-white/10 rounded-2xl p-4 md:p-5 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-56 h-56 bg-makima-red/5 blur-[80px] rounded-full pointer-events-none -mr-16 -mt-16" />
+                    {renderInlineSection('Full Stack', data.fullStack)}
                 </div>
-            </div>
 
-            {/* AI Card - BOTTOM LEFT (WIDER: 8 COLS) */}
-            {data.ai && (
-                <div className="md:col-span-8 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 md:p-8 relative overflow-hidden">
-                    <div className="absolute top-0 left-0 w-96 h-96 bg-makima-red/5 blur-[100px] rounded-full pointer-events-none -ml-32 -mt-32" />
+                {/* AI Card - BOTTOM LEFT (WIDER: 8 COLS) */}
+                {data.ai && (
+                    <div className="md:col-span-8 bg-neutral-900/70 border border-white/10 rounded-2xl p-4 md:p-5 relative overflow-hidden">
+                        <div className="absolute top-0 left-0 w-72 h-72 bg-makima-red/5 blur-[90px] rounded-full pointer-events-none -ml-24 -mt-24" />
+                        {renderInlineSection('GEN AI & AI TOOLS', data.ai)}
+                    </div>
+                )}
 
+                {/* DevOps Card - BOTTOM RIGHT (4 COLS) */}
+                <div className="md:col-span-4 bg-neutral-900/70 border border-white/10 rounded-2xl p-4 md:p-5 relative overflow-hidden">
                     <div className="relative z-10">
-                        <div className="flex items-center gap-2 mb-6">
-                            <div className="w-1.5 h-6 bg-makima-red rounded-full" />
-                            <h3 className="text-xl font-bold text-white tracking-tight uppercase">GEN AI &amp; AI TOOLS</h3>
+                        <div className="flex items-center gap-2 mb-3">
+                            <div className="w-1 h-5 bg-makima-red rounded-full" />
+                            <h3 className="text-base md:text-lg font-bold text-white tracking-tight uppercase">DevOps &amp; Infrastructure</h3>
                         </div>
-                        {renderTechGrid(data.ai)}
+                        {renderTechGrid(data.devOpsLearning)}
                     </div>
-                </div>
-            )}
-
-            {/* DevOps Card - BOTTOM RIGHT (4 COLS) */}
-            <div className="md:col-span-4 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 md:p-8 relative overflow-hidden">
-                <div className="relative z-10">
-                    <div className="flex items-center gap-2 mb-6">
-                        <div className="w-1.5 h-6 bg-makima-red rounded-full" />
-                        <h3 className="text-xl font-bold text-white tracking-tight uppercase">DevOps &amp; Infrastructure</h3>
-                    </div>
-                    {renderTechGrid(data.devOpsLearning)}
                 </div>
             </div>
         </div>

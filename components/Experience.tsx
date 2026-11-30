@@ -5,7 +5,6 @@ interface ExperienceItem {
   id: number;
   title: string;
   company: string;
-  logo?: string;
   duration: string;
   starttime: string;
   endtime: string;
@@ -16,61 +15,83 @@ interface ExperienceItem {
 }
 
 const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
+  // Match exact sketch order:
+  // Row 1: work 2 latest (8 cols) | college MCA (4 cols)
+  // Row 2: college BCA (4 cols)   | work 1 old (8 cols)
+  const workLatest = experiences.find((e) => e.id === 2) || experiences[1];
+  const mca = experiences.find((e) => e.id === 4) || experiences[0];
+  const bca = experiences.find((e) => e.id === 3) || experiences[3];
+  const workOld = experiences.find((e) => e.id === 1) || experiences[2];
+
+  const cells = [
+    { item: workLatest, span: 'md:col-span-8' },
+    { item: mca, span: 'md:col-span-4' },
+    { item: bca, span: 'md:col-span-4' },
+    { item: workOld, span: 'md:col-span-8' },
+  ].filter((c) => Boolean(c.item));
+
   return (
-    <div className="relative pl-6 md:pl-8 border-l border-white/10 space-y-6">
-      {experiences.map((exp) => {
-        const isOngoing = exp.duration === 'Ongoing' || exp.endtime === 'Present';
-        const techList = exp['tech used'] || [];
+    <div className="bg-neutral-900/30 border border-white/10 rounded-3xl p-3 md:p-4">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+        {cells.map(({ item: exp, span }) => {
+          const isOngoing = exp.duration === 'Ongoing' || exp.endtime === 'Present';
+          const techList = exp['tech used'] || [];
 
-        return (
-          <div key={exp.id} className="relative group">
-            {/* Timeline dot */}
-            <span
-              aria-hidden="true"
-              className={`absolute -left-[29px] md:-left-[37px] top-6 w-2.5 h-2.5 rounded-full border-2 border-neutral-950 transition-colors ${
-                isOngoing
-                  ? 'bg-white shadow-[0_0_10px_rgba(255,255,255,0.45)]'
-                  : 'bg-zinc-600 group-hover:bg-white'
-              }`}
-            />
-
-            <div className="bg-neutral-900/50 border border-white/10 hover:border-white/15 rounded-2xl p-5 md:p-6 transition-colors">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div>
-                  <h3 className="text-lg md:text-xl font-bold text-white leading-snug">
-                    {exp.title}
-                  </h3>
-                  <p className="text-sm text-zinc-400 font-medium">{exp.company}</p>
-                </div>
-
-                <div className="flex sm:flex-col sm:items-end items-center gap-2 sm:gap-0.5 text-xs font-mono text-zinc-400 shrink-0">
-                  <span className={isOngoing ? 'text-white' : 'text-zinc-300'}>
-                    {exp.starttime} – {exp.endtime}
-                  </span>
-                  <span className="text-zinc-500">{exp.duration}</span>
-                </div>
-              </div>
-
-              {exp.description && (
-                <p className="text-sm text-zinc-300 leading-relaxed mb-4 max-w-3xl">
-                  {exp.description}
-                </p>
+          return (
+            <div
+              key={exp.id}
+              className={`${span} bg-neutral-900/70 border border-white/10 hover:border-white/20 rounded-2xl p-5 md:p-6 flex flex-col justify-between relative overflow-hidden transition-colors`}
+            >
+              {isOngoing && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-makima-red/10 blur-[65px]"
+                />
               )}
 
+              <div className="relative z-10">
+                <div className="flex items-start justify-between gap-3 mb-2.5">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      {isOngoing && (
+                        <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)] shrink-0" />
+                      )}
+                      <h3 className="text-base md:text-lg font-bold text-white leading-snug">
+                        {exp.title}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-zinc-400 font-medium mt-0.5">{exp.company}</p>
+                  </div>
+
+                  <div className="text-right text-xs font-mono shrink-0">
+                    <span className={`block ${isOngoing ? 'text-white' : 'text-zinc-300'}`}>
+                      {exp.starttime} – {exp.endtime}
+                    </span>
+                    <span className="text-zinc-500">{exp.duration}</span>
+                  </div>
+                </div>
+
+                {exp.description && (
+                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    {exp.description}
+                  </p>
+                )}
+              </div>
+
               {(techList.length > 0 || exp.link) && (
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-4 mt-2">
                   {techList.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5">
                       {techList.map((tech) => {
                         const { icon: Icon, color } = getTechIcon(tech);
                         return (
-                          <div
+                          <span
                             key={tech}
-                            className="flex items-center gap-1.5 px-2.5 py-1 bg-white/5 rounded-lg border border-white/5 text-xs text-zinc-300"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/5 rounded-lg border border-white/5 text-[11px] text-zinc-300"
                           >
                             {Icon && <Icon style={{ color }} className="text-xs" aria-hidden="true" />}
-                            <span>{tech}</span>
-                          </div>
+                            {tech}
+                          </span>
                         );
                       })}
                     </div>
@@ -81,7 +102,7 @@ const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
                       href={exp.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white text-neutral-950 hover:bg-zinc-200 font-medium text-xs rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white text-neutral-950 hover:bg-zinc-200 font-semibold text-xs rounded-lg transition-colors"
                     >
                       <Calendar size={13} aria-hidden="true" />
                       <span>{exp.ctaText || 'Book Free Consultation'}</span>
@@ -91,9 +112,9 @@ const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
                 </div>
               )}
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 };
