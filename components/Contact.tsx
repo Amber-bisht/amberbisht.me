@@ -37,42 +37,42 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                 {/* Row 1: Activity (fit-content) + Current Status (fills remaining space) */}
                 <div className="md:col-span-12 grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-4 md:gap-6">
                     <div className="bg-neutral-900/50 border border-white/5 rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-white/10 transition-colors">
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                        <div className="flex items-center gap-2">
-                            <FaGithub className="text-xl text-white" />
-                            <span className="font-bold text-gray-200">Activity</span>
-                        </div>
-
-                        <div className="flex items-center gap-3">
-                            <div className="flex items-center gap-2 text-zinc-400">
-                                <a href={data.contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-white transition-colors">
-                                    <FaLinkedin size={14} aria-hidden="true" />
-                                </a>
-                                <a href={data.contact.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:text-white transition-colors">
-                                    <FaTwitter size={14} aria-hidden="true" />
-                                </a>
-                                {data.contact.instagram && (
-                                    <a href={data.contact.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-white transition-colors">
-                                        <FaInstagram size={14} aria-hidden="true" />
-                                    </a>
-                                )}
-                                {data.contact.youtube && (
-                                    <a href={data.contact.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-white transition-colors">
-                                        <FaYoutube size={14} aria-hidden="true" />
-                                    </a>
-                                )}
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <div className="flex items-center gap-2">
+                                <FaGithub className="text-xl text-white" />
+                                <span className="font-bold text-gray-200">Activity</span>
                             </div>
-                            <span className="h-3 w-px bg-white/10" aria-hidden="true" />
-                            <a href={data.contact.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors">
-                                View Github
-                                <ExternalLink size={11} aria-hidden="true" />
-                            </a>
+
+                            <div className="flex items-center gap-3">
+                                <div className="flex items-center gap-2 text-zinc-400">
+                                    <a href={data.contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-white transition-colors">
+                                        <FaLinkedin size={14} aria-hidden="true" />
+                                    </a>
+                                    <a href={data.contact.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:text-white transition-colors">
+                                        <FaTwitter size={14} aria-hidden="true" />
+                                    </a>
+                                    {data.contact.instagram && (
+                                        <a href={data.contact.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-white transition-colors">
+                                            <FaInstagram size={14} aria-hidden="true" />
+                                        </a>
+                                    )}
+                                    {data.contact.youtube && (
+                                        <a href={data.contact.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-white transition-colors">
+                                            <FaYoutube size={14} aria-hidden="true" />
+                                        </a>
+                                    )}
+                                </div>
+                                <span className="h-3 w-px bg-white/10" aria-hidden="true" />
+                                <a href={data.contact.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors">
+                                    View Github
+                                    <ExternalLink size={11} aria-hidden="true" />
+                                </a>
+                            </div>
+                        </div>
+                        <div className="flex items-center w-full">
+                            <GithubContributions githubStats={githubStats} />
                         </div>
                     </div>
-                    <div className="flex items-center w-full">
-                        <GithubContributions githubStats={githubStats} />
-                    </div>
-                </div>
 
                     {/* Top Right: Current Status */}
                     <div className="bg-neutral-900/50 border border-white/5 rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-white/10 transition-colors">
@@ -113,57 +113,96 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                     </div>
                 </div>
 
-                {/* Row 2 Left (6 cols): Music Player + Compact Mail Strip */}
-                <div className="md:col-span-6 h-full flex flex-col gap-3">
-                    <div className="flex-1 bg-neutral-900/50 border border-white/5 hover:border-white/10 rounded-3xl overflow-hidden group transition-colors">
-                        <MusicPlayer tracks={globalData.music} />
-                    </div>
+                {/* Row 2: Music Player (5 cols) | Profile + Mail (3 cols) | Diagonal Socials Strip (4 cols) */}
+                <div className="md:col-span-5 md:h-[168px] bg-neutral-900/50 border border-white/5 hover:border-white/10 rounded-3xl overflow-hidden transition-colors">
+                    <MusicPlayer tracks={globalData.music} />
+                </div>
 
-                    <a
-                        href={`mailto:${data.contact.email}`}
-                        className="flex items-center justify-between gap-4 bg-neutral-900/50 hover:bg-neutral-900 border border-white/10 hover:border-white/20 rounded-2xl px-5 py-3.5 transition-colors group"
-                    >
-                        <div className="flex items-center gap-3 min-w-0">
-                            <Mail size={16} className="text-zinc-400 group-hover:text-white shrink-0 transition-colors" aria-hidden="true" />
-                            <span className="text-sm font-medium text-white truncate">{data.contact.email}</span>
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-950 bg-white group-hover:bg-zinc-200 px-3.5 py-1.5 rounded-xl shrink-0 transition-colors">
-                            Send Email
-                            <ExternalLink size={12} aria-hidden="true" />
+                {/* Row 2 Mid (4 cols): Flush Bottom-Left Portrait + Big Email */}
+                <a
+                    href={`mailto:${data.contact.email}`}
+                    className="md:col-span-4 md:h-[168px] min-h-[150px] bg-neutral-900/50 border border-white/5 hover:border-white/20 rounded-3xl relative overflow-hidden flex items-center justify-end pr-6 pl-36 transition-colors group"
+                >
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-makima-red/10 blur-[60px]"
+                    />
+                    <div className="absolute bottom-0 left-1 w-36 h-[156px] pointer-events-none select-none">
+                        <Image
+                            src="/hero-portrait.webp"
+                            alt={data.about.name}
+                            fill
+                            sizes="144px"
+                            className="object-contain object-bottom"
+                        />
+                    </div>
+                    <div className="relative z-10 flex flex-col items-end text-right gap-1.5 min-w-0">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                            Get in touch
                         </span>
-                    </a>
-                </div>
-
-                {/* Row 2 Mid (3 cols): Profile */}
-                <div className="md:col-span-3 self-start bg-neutral-900/50 border border-white/5 rounded-3xl p-4 flex flex-col relative overflow-hidden group hover:border-white/10 transition-colors">
-                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden">
-                        <Image src={data.about.image} alt={data.about.name} fill sizes="(max-width: 768px) 100vw, 320px" className="object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                        <div className="absolute bottom-4 left-4 right-4">
-                            <h3 className="text-lg font-bold text-white leading-tight">{data.about.name}</h3>
-                            <p className="text-xs text-gray-300 truncate">{data.about.title}</p>
-                        </div>
+                        <span className="text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-makima-red transition-colors break-all">
+                            {data.contact.email}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 group-hover:text-white transition-colors">
+                            Send Email <ExternalLink size={11} aria-hidden="true" />
+                        </span>
                     </div>
-                </div>
+                </a>
 
-                {/* Row 2 Right (3 cols): Socials Grid */}
-                <div className="md:col-span-3 self-start grid grid-cols-2 gap-4">
-                    <a href={data.contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="bg-[#0a66c2] rounded-3xl flex items-center justify-center relative overflow-hidden group hover:opacity-90 transition-opacity aspect-square">
-                        <FaLinkedin className="text-3xl text-white" />
-                        <ExternalLink className="absolute top-2 right-2 text-white/50 w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                    <a href={data.contact.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="bg-black border border-white/10 rounded-3xl flex items-center justify-center relative overflow-hidden group hover:bg-neutral-900 transition-colors aspect-square">
-                        <FaTwitter className="text-3xl text-white" />
-                        <ExternalLink className="absolute top-2 right-2 text-white/50 w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                    <a href={data.contact.instagram || "#"} target="_blank" rel="noreferrer" aria-label="Instagram" className="bg-[#e1306c] rounded-3xl flex items-center justify-center relative overflow-hidden group hover:opacity-90 transition-opacity aspect-square">
-                        <FaInstagram className="text-3xl text-white" />
-                        <ExternalLink className="absolute top-2 right-2 text-white/50 w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                    <a href={data.contact.youtube || "#"} target="_blank" rel="noreferrer" aria-label="YouTube" className="bg-[#ff0000] rounded-3xl flex items-center justify-center relative overflow-hidden group hover:opacity-90 transition-opacity aspect-square">
-                        <FaYoutube className="text-3xl text-white" />
-                        <ExternalLink className="absolute top-2 right-2 text-white/50 w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
+                {/* Row 2 Right (3 cols): Diagonal-Sliced Socials Strip */}
+                <div className="md:col-span-3 h-[140px] md:h-[168px] rounded-3xl border border-white/10 bg-neutral-950 overflow-hidden flex">
+                    {[
+                        {
+                            name: 'X',
+                            href: data.contact.twitter,
+                            icon: FaTwitter,
+                            bg: 'bg-neutral-900 hover:bg-neutral-800',
+                        },
+                        {
+                            name: 'LinkedIn',
+                            href: data.contact.linkedin,
+                            icon: FaLinkedin,
+                            bg: 'bg-[#0a66c2] hover:brightness-110',
+                        },
+                        {
+                            name: 'IG',
+                            href: data.contact.instagram || '#',
+                            icon: FaInstagram,
+                            bg: 'bg-[#e1306c] hover:brightness-110',
+                        },
+                        {
+                            name: 'GitHub',
+                            href: data.contact.github,
+                            icon: FaGithub,
+                            bg: 'bg-neutral-800 hover:bg-neutral-700',
+                        },
+                    ].map((item, idx, arr) => {
+                        const isFirst = idx === 0;
+                        const isLast = idx === arr.length - 1;
+                        const clipPath = isFirst
+                            ? 'polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%)'
+                            : isLast
+                                ? 'polygon(20px 0, 100% 0, 100% 100%, 0 100%)'
+                                : 'polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%)';
+
+                        return (
+                            <a
+                                key={item.name}
+                                href={item.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={item.name}
+                                style={{ clipPath }}
+                                className={`relative flex-1 h-full flex flex-col items-center justify-center gap-1.5 text-white transition-all duration-300 hover:flex-[1.35] ${!isFirst ? '-ml-[19px]' : ''
+                                    } ${item.bg}`}
+                            >
+                                <item.icon size={20} aria-hidden="true" />
+                                <span className="text-[10px] font-mono uppercase tracking-wider opacity-85">
+                                    {item.name}
+                                </span>
+                            </a>
+                        );
+                    })}
                 </div>
             </div>
         </div>

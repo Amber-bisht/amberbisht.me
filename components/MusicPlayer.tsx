@@ -354,7 +354,7 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
     return (
         <div
             ref={containerRef}
-            className="relative flex h-full w-full flex-col justify-between p-4 sm:p-5 overflow-hidden group"
+            className="relative flex h-full w-full items-center gap-4 p-4 overflow-hidden group"
         >
             {/* Subtle theme-matched ambient glow */}
             <div
@@ -362,32 +362,32 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                 className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-makima-red/10 blur-[60px]"
             />
 
-            {/* Top Row: Album Art + Track Meta + Status */}
-            <div className="relative z-10 flex items-center gap-3.5">
-                <div className={`relative w-16 h-16 shrink-0 rounded-xl overflow-hidden border bg-neutral-950 shadow-lg transition-colors ${isPlaying ? 'border-red-500/40' : 'border-white/10'}`}>
-                    <Image
-                        src={thumbnailUrl}
-                        alt={currentTrack.title}
-                        fill
-                        sizes="64px"
-                        className="object-cover"
-                        onError={(e: any) => {
-                            e.target.src = `https://img.youtube.com/vi/${currentTrack.videoId}/0.jpg`;
-                        }}
-                    />
-                </div>
+            {/* Left: Large Square Album Art */}
+            <div className={`relative h-28 w-28 sm:h-32 sm:w-32 shrink-0 rounded-2xl overflow-hidden border bg-neutral-950 shadow-xl transition-colors ${isPlaying ? 'border-red-500/40' : 'border-white/10'}`}>
+                <Image
+                    src={thumbnailUrl}
+                    alt={currentTrack.title}
+                    fill
+                    sizes="128px"
+                    className="object-cover"
+                    onError={(e: any) => {
+                        e.target.src = `https://img.youtube.com/vi/${currentTrack.videoId}/0.jpg`;
+                    }}
+                />
+            </div>
 
-                <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2 mb-1">
+            {/* Right: Title/Artist + Controls + Progress */}
+            <div className="relative z-10 flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
+                <div>
+                    <div className="flex items-center justify-between gap-2 mb-0.5">
                         <span className="text-[10px] font-mono text-zinc-500">
                             {String(currentIndex + 1).padStart(2, '0')} / {String(tracks.length).padStart(2, '0')}
                         </span>
-                        <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono ${isPlaying ? 'text-red-400' : 'text-zinc-400'}`}>
+                        <span className={`inline-flex items-center gap-1 text-[10px] font-mono ${isPlaying ? 'text-red-400' : 'text-zinc-500'}`}>
                             <span className={`w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-red-500 animate-pulse' : 'bg-zinc-600'}`} />
                             {isBuffering ? 'Loading' : isPlaying ? 'Playing' : 'Paused'}
                         </span>
                     </div>
-
                     <h3 className="text-white font-bold text-sm sm:text-base tracking-tight truncate">
                         {currentTrack.title}
                     </h3>
@@ -395,10 +395,45 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                         {currentTrack.artist}
                     </p>
                 </div>
-            </div>
 
-            {/* Bottom Row: Progress + Controls */}
-            <div className="relative z-10 mt-3 space-y-2">
+                {/* Controls */}
+                <div className="flex items-center justify-center gap-3 my-1">
+                    <button
+                        onClick={handlePrev}
+                        className="w-8 h-8 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+                        aria-label="Previous track"
+                    >
+                        <SkipBack size={15} aria-hidden="true" />
+                    </button>
+
+                    <button
+                        onClick={togglePlay}
+                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 shadow-lg ${
+                            isPlaying
+                                ? 'bg-red-600 text-white hover:bg-red-500 shadow-red-950/40'
+                                : 'bg-white text-neutral-950 hover:bg-zinc-200'
+                        }`}
+                        aria-label={isPlaying ? 'Pause music' : 'Play music'}
+                    >
+                        {isBuffering ? (
+                            <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                        ) : isPlaying ? (
+                            <Pause size={15} fill="currentColor" aria-hidden="true" />
+                        ) : (
+                            <Play size={15} fill="currentColor" className="ml-0.5" aria-hidden="true" />
+                        )}
+                    </button>
+
+                    <button
+                        onClick={handleNext}
+                        className="w-8 h-8 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+                        aria-label="Next track"
+                    >
+                        <SkipForward size={15} aria-hidden="true" />
+                    </button>
+                </div>
+
+                {/* Progress Bar + Times */}
                 <div>
                     <div
                         className="h-1 w-full bg-white/10 rounded-full cursor-pointer relative overflow-hidden"
@@ -412,46 +447,6 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                     <div className="flex justify-between text-[10px] font-mono text-zinc-500 mt-1">
                         <span className={isPlaying ? 'text-zinc-300' : ''}>{formatTime(currentTime)}</span>
                         <span>{formatTime(duration)}</span>
-                    </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Now Playing</span>
-
-                    <div className="flex items-center gap-1.5">
-                        <button
-                            onClick={handlePrev}
-                            className="w-8 h-8 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
-                            aria-label="Previous track"
-                        >
-                            <SkipBack size={14} aria-hidden="true" />
-                        </button>
-
-                        <button
-                            onClick={togglePlay}
-                            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 shadow-lg ${
-                                isPlaying
-                                    ? 'bg-red-600 text-white hover:bg-red-500 shadow-red-950/40'
-                                    : 'bg-white text-neutral-950 hover:bg-zinc-200'
-                            }`}
-                            aria-label={isPlaying ? 'Pause music' : 'Play music'}
-                        >
-                            {isBuffering ? (
-                                <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-                            ) : isPlaying ? (
-                                <Pause size={14} fill="currentColor" aria-hidden="true" />
-                            ) : (
-                                <Play size={14} fill="currentColor" className="ml-0.5" aria-hidden="true" />
-                            )}
-                        </button>
-
-                        <button
-                            onClick={handleNext}
-                            className="w-8 h-8 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
-                            aria-label="Next track"
-                        >
-                            <SkipForward size={14} aria-hidden="true" />
-                        </button>
                     </div>
                 </div>
             </div>
