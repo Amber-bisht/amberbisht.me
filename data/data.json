@@ -724,19 +724,9 @@
     ],
     "music": [
         {
-            "videoId": "WrczwHORF60",
-            "title": "Taaron Se",
-            "artist": "Arpit Bala"
-        },
-        {
             "videoId": "GbJoSYIECJY",
             "title": "Natkhat",
             "artist": "Jigar"
-        },
-        {
-            "videoId": "s4fYA_wkta8",
-            "title": "Iss Tarah",
-            "artist": "Chaar Diwaari ft. Sonu Nigam"
         },
         {
             "videoId": "AXeB1vrz7II",
@@ -753,6 +743,71 @@
             "title": "Kaala Teeka",
             "artist": "Dizlaw",
             "startTime": 66
+        },
+        {
+            "videoId": "WfmaLgt0328",
+            "title": "@darcyx_  @arpitbaala  FUNKA (visualizer) prod @FatboiRaccoon",
+            "artist": "Arpit Bala"
+        },
+        {
+            "videoId": "hPxp2s_MUj4",
+            "title": "Duniya Zaalim",
+            "artist": "Arpit Bala"
+        },
+        {
+            "videoId": "v4KCuphhFYw",
+            "title": "Tere Liye - Full Song | Fitoor | Aditya Roy Kapur, Katrina Kaif | Sunidhi Chauhan & Jubin Nautiyal",
+            "artist": "Zee Music Company"
+        },
+        {
+            "videoId": "lagj2AvcZ6w",
+            "title": "Heeriye - Barf, Karun, Toorjo & Nanku [Music Video] | Teesri Duniya | 2021",
+            "artist": "TEESRI DUNIYA"
+        },
+        {
+            "videoId": "ywf2hVoDV-c",
+            "title": "NAZAR (Lyrical Visualiser) | SEVASHI",
+            "artist": "SEVASHI"
+        },
+        {
+            "videoId": "syz3nds8uQU",
+            "title": "Dooba",
+            "artist": "Nanku"
+        },
+        {
+            "videoId": "cxEJZQr4fDs",
+            "title": "Mann Ke Raaz",
+            "artist": "Rawal"
+        },
+        {
+            "videoId": "hFLgJB3ifmw",
+            "title": "Double Decker Eyelashes",
+            "artist": "Cornershop"
+        },
+        {
+            "videoId": "PzIXNqpCug0",
+            "title": "TV Girl - Blue Hair",
+            "artist": "chillwavve"
+        },
+        {
+            "videoId": "GYgnPrmbxH4",
+            "title": "Tere Naina Lyrical | Chandni Chowk To China |Akshay Kumar, Deepika Padukone | Shankar M , Shreya G",
+            "artist": "T-Series"
+        },
+        {
+            "videoId": "mXg0b5xRfYg",
+            "title": "Hey Ya! Video Song | Karthik Calling Karthik | Farhan Akhtar, Deepika Padukone",
+            "artist": "T-Series"
+        },
+        {
+            "videoId": "I0UwDNNH1XE",
+            "title": "KULPRIT - KHUBSURATI ft. Ankit Chauhan | Prod. By DEO MUSIC (Official Audio )",
+            "artist": "KULPRIT"
+        },
+        {
+            "videoId": "LMnJp_dSdnw",
+            "title": "DARKHAAST Full Video Song |  SHIVAAY | Arijit Singh & Sunidhi Chauhan | Ajay Devgn | T-Series",
+            "artist": "T-Series"
         }
     ]
 }

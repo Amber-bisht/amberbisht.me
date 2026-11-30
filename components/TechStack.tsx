@@ -301,31 +301,29 @@ const TechStack = ({ data }: TechStackProps) => {
     };
 
     return (
-        <div className="bg-neutral-900/30 border border-white/10 rounded-3xl p-3 md:p-4">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
-                {/* Full Stack Card - TOP FULL WIDTH */}
-                <div className="md:col-span-12 bg-neutral-900/70 border border-white/10 rounded-2xl p-4 md:p-5 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-56 h-56 bg-makima-red/5 blur-[80px] rounded-full pointer-events-none -mr-16 -mt-16" />
-                    {renderInlineSection('Full Stack', data.fullStack)}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+            {/* Full Stack Card - TOP FULL WIDTH */}
+            <div className="md:col-span-12 bg-neutral-900/50 border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-56 h-56 bg-makima-red/5 blur-[80px] rounded-full pointer-events-none -mr-16 -mt-16" />
+                {renderInlineSection('Full Stack', data.fullStack)}
+            </div>
+
+            {/* AI Card - BOTTOM LEFT (WIDER: 8 COLS) */}
+            {data.ai && (
+                <div className="md:col-span-8 bg-neutral-900/50 border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-72 h-72 bg-makima-red/5 blur-[90px] rounded-full pointer-events-none -ml-24 -mt-24" />
+                    {renderInlineSection('GEN AI & AI TOOLS', data.ai)}
                 </div>
+            )}
 
-                {/* AI Card - BOTTOM LEFT (WIDER: 8 COLS) */}
-                {data.ai && (
-                    <div className="md:col-span-8 bg-neutral-900/70 border border-white/10 rounded-2xl p-4 md:p-5 relative overflow-hidden">
-                        <div className="absolute top-0 left-0 w-72 h-72 bg-makima-red/5 blur-[90px] rounded-full pointer-events-none -ml-24 -mt-24" />
-                        {renderInlineSection('GEN AI & AI TOOLS', data.ai)}
+            {/* DevOps Card - BOTTOM RIGHT (4 COLS) */}
+            <div className="md:col-span-4 bg-neutral-900/50 border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden">
+                <div className="relative z-10">
+                    <div className="flex items-center gap-2 mb-3">
+                        <div className="w-1 h-5 bg-makima-red rounded-full" />
+                        <h3 className="text-base md:text-lg font-bold text-white tracking-tight uppercase">DevOps &amp; Infrastructure</h3>
                     </div>
-                )}
-
-                {/* DevOps Card - BOTTOM RIGHT (4 COLS) */}
-                <div className="md:col-span-4 bg-neutral-900/70 border border-white/10 rounded-2xl p-4 md:p-5 relative overflow-hidden">
-                    <div className="relative z-10">
-                        <div className="flex items-center gap-2 mb-3">
-                            <div className="w-1 h-5 bg-makima-red rounded-full" />
-                            <h3 className="text-base md:text-lg font-bold text-white tracking-tight uppercase">DevOps &amp; Infrastructure</h3>
-                        </div>
-                        {renderTechGrid(data.devOpsLearning)}
-                    </div>
+                    {renderTechGrid(data.devOpsLearning)}
                 </div>
             </div>
         </div>

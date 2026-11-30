@@ -31,17 +31,16 @@ const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
   ].filter((c) => Boolean(c.item));
 
   return (
-    <div className="bg-neutral-900/30 border border-white/10 rounded-3xl p-3 md:p-4">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
-        {cells.map(({ item: exp, span }) => {
-          const isOngoing = exp.duration === 'Ongoing' || exp.endtime === 'Present';
-          const techList = exp['tech used'] || [];
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+      {cells.map(({ item: exp, span }) => {
+        const isOngoing = exp.duration === 'Ongoing' || exp.endtime === 'Present';
+        const techList = exp['tech used'] || [];
 
-          return (
-            <div
-              key={exp.id}
-              className={`${span} bg-neutral-900/70 border border-white/10 hover:border-white/20 rounded-2xl p-5 md:p-6 flex flex-col justify-between relative overflow-hidden transition-colors`}
-            >
+        return (
+          <div
+            key={exp.id}
+            className={`${span} bg-neutral-900/50 border border-white/10 hover:border-white/20 rounded-3xl p-5 md:p-6 flex flex-col justify-between relative overflow-hidden transition-colors`}
+          >
               {isOngoing && (
                 <div
                   aria-hidden="true"
@@ -114,7 +113,6 @@ const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
             </div>
           );
         })}
-      </div>
     </div>
   );
 };

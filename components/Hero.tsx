@@ -57,11 +57,11 @@ const Hero = ({ data }: HeroProps) => {
         />
 
         {/* Floating Action Pills */}
-        <div className="relative z-10 flex flex-col gap-3">
+        <div className="relative z-10 flex flex-col gap-2.5">
           <div className="flex flex-col items-center gap-1.5">
             <Link
               href="/blog"
-              className="group inline-flex items-center gap-2 bg-white/5 hover:bg-white text-white hover:text-neutral-950 border border-white/15 rounded-xl px-5 py-2.5 text-sm font-medium backdrop-blur-md transition-all duration-200"
+              className="group inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white text-white hover:text-neutral-950 border border-white/15 rounded-xl px-5 py-2.5 text-sm font-medium backdrop-blur-md transition-all duration-200 w-full sm:w-auto"
             >
               <span>Check out blogs</span>
               <ArrowUpRight size={15} className="opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
@@ -72,7 +72,7 @@ const Hero = ({ data }: HeroProps) => {
           </div>
 
           {/* Mid Floating Pills */}
-          <div className="w-full flex flex-col sm:flex-row items-center justify-center md:justify-between gap-3 md:mt-12 md:px-4 lg:px-10">
+          <div className="w-full flex flex-col sm:flex-row items-center justify-center md:justify-between gap-2.5 md:mt-12 md:px-4 lg:px-10">
             <div className="flex flex-col items-center md:items-start gap-2 w-full sm:w-auto">
               <a
                 href={`mailto:${data.contact.email}`}
@@ -91,7 +91,7 @@ const Hero = ({ data }: HeroProps) => {
                 href={calUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white text-white hover:text-neutral-950 border border-white/15 rounded-xl px-5 py-2.5 text-sm font-medium backdrop-blur-md transition-all duration-200 text-center max-w-[260px] w-full sm:w-auto leading-snug"
+                className="group inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white text-white hover:text-neutral-950 border border-white/15 rounded-xl px-5 py-2.5 text-sm font-medium backdrop-blur-md transition-all duration-200 text-center w-full sm:w-auto md:max-w-[260px] leading-snug"
               >
                 <span>Book 15 min consultation for project</span>
                 <ArrowUpRight size={15} className="shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
