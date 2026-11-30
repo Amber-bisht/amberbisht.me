@@ -61,7 +61,7 @@ const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
                     <span className={`block ${isOngoing ? 'text-white' : 'text-zinc-300'}`}>
                       {exp.starttime} – {exp.endtime}
                     </span>
-                    <span className="text-zinc-500">{exp.duration}</span>
+                    <span className="text-zinc-400">{exp.duration}</span>
                   </div>
                 </div>
 

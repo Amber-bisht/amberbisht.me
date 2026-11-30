@@ -69,7 +69,7 @@ const GithubContributions = ({ githubStats }: { githubStats?: any }) => {
           }
         />
       ) : (
-        <div className="text-gray-500 text-sm py-4">No recent contributions data</div>
+        <div className="text-zinc-400 text-sm py-4">No recent contributions data</div>
       )}
     </div>
   );

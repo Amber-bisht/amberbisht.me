@@ -171,6 +171,10 @@ h6 {
   font-size: 13px;
   text-decoration: none;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding-block: 6px;
   transition: color 0.15s ease;
 }
 
@@ -181,7 +185,7 @@ h6 {
 .footer-strip-socials {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
 }
 
 .footer-strip-socials a {
@@ -189,6 +193,10 @@ h6 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 6px;
+  border-radius: 8px;
   transition: color 0.15s ease, transform 0.15s ease;
 }
 

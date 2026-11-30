@@ -174,7 +174,11 @@ const Layout = ({ children, title = data.seo.title }: LayoutProps) => {
 
                         <nav aria-label="Footer navigation" className="footer-strip-nav">
                             {navItems.map((item) => (
-                                <Link key={item.name} href={item.href}>
+                                <Link
+                                    key={item.name}
+                                    href={item.href}
+                                    aria-label={item.href === '/freelance' ? 'Freelance Projects' : undefined}
+                                >
                                     {item.name}
                                 </Link>
                             ))}
@@ -205,7 +209,7 @@ const Layout = ({ children, title = data.seo.title }: LayoutProps) => {
                             <a href={data.contact.github} target="_blank" rel="noreferrer" aria-label="GitHub">
                                 <FaGithub size={16} aria-hidden="true" />
                             </a>
-                            <a href={`mailto:${data.contact.email}`} aria-label="Email">
+                            <a href={`mailto:${data.contact.email}`} aria-label="Email Amber Bisht">
                                 <SiGmail size={16} aria-hidden="true" />
                             </a>
                         </div>

@@ -23,7 +23,7 @@ export default function BlogIndex({ allPostsData }: BlogIndexProps) {
               Notes on system design, backend architecture, and web security.
             </p>
           </div>
-          <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest">
+          <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest">
             {allPostsData.length} {allPostsData.length === 1 ? 'Article' : 'Articles'}
           </span>
         </div>
@@ -48,10 +48,10 @@ export default function BlogIndex({ allPostsData }: BlogIndexProps) {
                     {/* Top Meta Row */}
                     <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-zinc-400 mb-5">
                       <div className="flex items-center gap-3">
-                        <span className="text-zinc-500">0{index + 1}</span>
+                        <span className="text-zinc-400">0{index + 1}</span>
                         {post.date && (
                           <span className="flex items-center gap-1.5">
-                            <Calendar className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
+                            <Calendar className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                             {format(parseISO(post.date), 'MMM dd, yyyy')}
                           </span>
                         )}
@@ -59,7 +59,7 @@ export default function BlogIndex({ allPostsData }: BlogIndexProps) {
 
                       <div className="flex items-center gap-2">
                         <span className="flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
+                          <Clock className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                           {displayReadTime}
                         </span>
                         <span className="inline-flex items-center gap-1 text-[11px] bg-white/5 border border-white/10 text-zinc-300 px-2.5 py-0.5 rounded-full">
@@ -82,7 +82,7 @@ export default function BlogIndex({ allPostsData }: BlogIndexProps) {
 
                   {/* Bottom Action Row */}
                   <div className="relative z-10 pt-5 mt-6 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-xs font-mono text-zinc-500">
+                    <span className="text-xs font-mono text-zinc-400">
                       Amber Bisht
                     </span>
 
@@ -99,7 +99,7 @@ export default function BlogIndex({ allPostsData }: BlogIndexProps) {
 
         {allPostsData.length === 0 && (
           <div className="text-center py-20 border border-dashed border-white/10 rounded-2xl">
-            <p className="text-gray-500">No blog posts found. Stay tuned!</p>
+            <p className="text-zinc-400">No blog posts found. Stay tuned!</p>
           </div>
         )}
       </div>

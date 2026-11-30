@@ -92,6 +92,7 @@ export default function Home({ githubStats }: { githubStats: any }) {
                 <div className="flex justify-center mt-12">
                     <Link
                         href="/freelance"
+                        aria-label="Freelance Projects"
                         className="px-8 py-3 bg-neutral-900/50 hover:bg-neutral-800 text-white font-semibold rounded-xl transition-all duration-300 flex items-center gap-2 group border border-white/10 hover:border-white/20 shadow-lg"
                     >
                         View Freelance Projects

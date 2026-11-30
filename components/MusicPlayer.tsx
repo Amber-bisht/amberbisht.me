@@ -380,10 +380,10 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
             <div className="relative z-10 flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
                 <div>
                     <div className="flex items-center justify-between gap-2 mb-0.5">
-                        <span className="text-[10px] font-mono text-zinc-500">
+                        <span className="text-[10px] font-mono text-zinc-400">
                             {String(currentIndex + 1).padStart(2, '0')} / {String(tracks.length).padStart(2, '0')}
                         </span>
-                        <span className={`inline-flex items-center gap-1 text-[10px] font-mono ${isPlaying ? 'text-red-400' : 'text-zinc-500'}`}>
+                        <span className={`inline-flex items-center gap-1 text-[10px] font-mono ${isPlaying ? 'text-red-400' : 'text-zinc-400'}`}>
                             <span className={`w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-red-500 animate-pulse' : 'bg-zinc-600'}`} />
                             {isBuffering ? 'Loading' : isPlaying ? 'Playing' : 'Paused'}
                         </span>
@@ -436,16 +436,18 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                 {/* Progress Bar + Times */}
                 <div>
                     <div
-                        className="h-1 w-full bg-white/10 rounded-full cursor-pointer relative overflow-hidden"
+                        className="min-h-[24px] flex items-center cursor-pointer group/bar"
                         onClick={handleProgressClick}
                     >
-                        <div
-                            className="absolute top-0 left-0 h-full bg-gradient-to-r from-red-600 to-red-400 rounded-full transition-all duration-200"
-                            style={{ width: `${progress}%` }}
-                        />
+                        <div className="h-1 w-full bg-white/10 rounded-full relative overflow-hidden">
+                            <div
+                                className="absolute top-0 left-0 h-full bg-gradient-to-r from-red-600 to-red-400 rounded-full transition-all duration-200"
+                                style={{ width: `${progress}%` }}
+                            />
+                        </div>
                     </div>
-                    <div className="flex justify-between text-[10px] font-mono text-zinc-500 mt-1">
-                        <span className={isPlaying ? 'text-zinc-300' : ''}>{formatTime(currentTime)}</span>
+                    <div className="flex justify-between text-[10px] font-mono text-zinc-400">
+                        <span className={isPlaying ? 'text-zinc-200' : ''}>{formatTime(currentTime)}</span>
                         <span>{formatTime(duration)}</span>
                     </div>
                 </div>

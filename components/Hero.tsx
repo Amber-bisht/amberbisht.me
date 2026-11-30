@@ -66,7 +66,7 @@ const Hero = ({ data }: HeroProps) => {
               <span>Check out blogs</span>
               <ArrowUpRight size={15} className="opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
             </Link>
-            <span className="hidden md:inline-block text-[11px] font-mono text-zinc-500">
+            <span className="hidden md:inline-block text-[11px] font-mono text-zinc-400">
               Notes on system design, bots &amp; security
             </span>
           </div>
@@ -76,12 +76,13 @@ const Hero = ({ data }: HeroProps) => {
             <div className="flex flex-col items-center md:items-start gap-2 w-full sm:w-auto">
               <a
                 href={`mailto:${data.contact.email}`}
+                aria-label="Email Amber Bisht"
                 className="group inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white text-white hover:text-neutral-950 border border-white/15 rounded-xl px-6 py-2.5 text-sm font-medium backdrop-blur-md transition-all duration-200 w-full sm:w-auto"
               >
                 <span>Contact me</span>
                 <ArrowUpRight size={15} className="opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
               </a>
-              <span className="hidden md:inline-block text-[11px] font-mono text-zinc-500 px-1">
+              <span className="hidden md:inline-block text-[11px] font-mono text-zinc-400 px-1">
                 Open to SDE roles &amp; engineering collabs
               </span>
             </div>
@@ -96,7 +97,7 @@ const Hero = ({ data }: HeroProps) => {
                 <span>Book 15 min consultation for project</span>
                 <ArrowUpRight size={15} className="shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
               </a>
-              <span className="hidden md:inline-block text-[11px] font-mono text-zinc-500 px-1">
+              <span className="hidden md:inline-block text-[11px] font-mono text-zinc-400 px-1">
                 Free 15-min call on scope, AI &amp; architecture
               </span>
             </div>

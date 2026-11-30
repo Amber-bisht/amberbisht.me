@@ -43,27 +43,27 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                                 <span className="font-bold text-gray-200">Activity</span>
                             </div>
 
-                            <div className="flex items-center gap-3">
-                                <div className="flex items-center gap-2 text-zinc-400">
-                                    <a href={data.contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-white transition-colors">
+                            <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1 text-zinc-400">
+                                    <a href={data.contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] p-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">
                                         <FaLinkedin size={14} aria-hidden="true" />
                                     </a>
-                                    <a href={data.contact.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:text-white transition-colors">
+                                    <a href={data.contact.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] p-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">
                                         <FaTwitter size={14} aria-hidden="true" />
                                     </a>
                                     {data.contact.instagram && (
-                                        <a href={data.contact.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-white transition-colors">
+                                        <a href={data.contact.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] p-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">
                                             <FaInstagram size={14} aria-hidden="true" />
                                         </a>
                                     )}
                                     {data.contact.youtube && (
-                                        <a href={data.contact.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-white transition-colors">
+                                        <a href={data.contact.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] p-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">
                                             <FaYoutube size={14} aria-hidden="true" />
                                         </a>
                                     )}
                                 </div>
                                 <span className="h-3 w-px bg-white/10" aria-hidden="true" />
-                                <a href={data.contact.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors">
+                                <a href={data.contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="inline-flex items-center gap-1 min-h-[32px] px-1.5 py-1 text-xs text-zinc-300 hover:text-white transition-colors">
                                     View Github
                                     <ExternalLink size={11} aria-hidden="true" />
                                 </a>
@@ -83,17 +83,17 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                                 <h3 className="text-gray-400 text-xs font-medium mb-1">Current Status</h3>
                                 <p className="text-xl font-bold text-white mb-2">Open for Freelance Work</p>
                                 <div className="flex flex-wrap items-center gap-3">
-                                    <Link href="/freelance" className="inline-flex items-center gap-1.5 text-xs text-makima-red hover:text-white transition-colors font-semibold">
-                                        View My Freelance Work <ExternalLink size={12} />
+                                    <Link href="/freelance" aria-label="Freelance Projects" className="inline-flex items-center gap-1.5 min-h-[32px] py-1 text-xs text-makima-red hover:text-white transition-colors font-semibold">
+                                        View My Freelance Work <ExternalLink size={12} aria-hidden="true" />
                                     </Link>
                                     {data.contact.cal && (
                                         <a
                                             href={data.contact.cal}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1 text-xs text-zinc-300 hover:text-white transition-colors"
+                                            className="inline-flex items-center gap-1 min-h-[32px] py-1 text-xs text-zinc-300 hover:text-white transition-colors"
                                         >
-                                            Book Free Consultation <ExternalLink size={11} />
+                                            Book Free Consultation <ExternalLink size={11} aria-hidden="true" />
                                         </a>
                                     )}
                                 </div>
@@ -121,6 +121,7 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                 {/* Row 2 Mid (4 cols): Flush Bottom-Left Portrait + Big Email */}
                 <a
                     href={`mailto:${data.contact.email}`}
+                    aria-label="Email Amber Bisht"
                     className="md:col-span-4 md:h-[168px] min-h-[150px] bg-neutral-900/50 border border-white/5 hover:border-white/20 rounded-3xl relative overflow-hidden flex items-center justify-end pr-6 pl-36 transition-colors group"
                 >
                     <div
@@ -137,13 +138,13 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                         />
                     </div>
                     <div className="relative z-10 flex flex-col items-end text-right gap-1.5 min-w-0">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
                             Get in touch
                         </span>
                         <span className="text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-makima-red transition-colors break-all">
                             {data.contact.email}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 group-hover:text-white transition-colors">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-300 group-hover:text-white transition-colors">
                             Send Email <ExternalLink size={11} aria-hidden="true" />
                         </span>
                     </div>
@@ -154,24 +155,28 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                     {[
                         {
                             name: 'X',
+                            label: 'Twitter',
                             href: data.contact.twitter,
                             icon: FaTwitter,
                             bg: 'bg-neutral-900 hover:bg-neutral-800',
                         },
                         {
                             name: 'LinkedIn',
+                            label: 'LinkedIn',
                             href: data.contact.linkedin,
                             icon: FaLinkedin,
                             bg: 'bg-[#0a66c2] hover:brightness-110',
                         },
                         {
                             name: 'IG',
+                            label: 'Instagram',
                             href: data.contact.instagram || '#',
                             icon: FaInstagram,
                             bg: 'bg-[#e1306c] hover:brightness-110',
                         },
                         {
                             name: 'GitHub',
+                            label: 'GitHub',
                             href: data.contact.github,
                             icon: FaGithub,
                             bg: 'bg-neutral-800 hover:bg-neutral-700',
@@ -191,7 +196,7 @@ const Contact = ({ data, githubStats }: ContactProps) => {
                                 href={item.href}
                                 target="_blank"
                                 rel="noreferrer"
-                                aria-label={item.name}
+                                aria-label={item.label}
                                 style={{ clipPath }}
                                 className={`relative flex-1 h-full flex flex-col items-center justify-center gap-1.5 text-white transition-all duration-300 hover:flex-[1.35] ${!isFirst ? '-ml-[19px]' : ''
                                     } ${item.bg}`}
