@@ -51,14 +51,9 @@ const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
               <div className="relative z-10">
                 <div className="flex items-start justify-between gap-3 mb-2.5">
                   <div>
-                    <div className="flex items-center gap-2">
-                      {isOngoing && (
-                        <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)] shrink-0" />
-                      )}
-                      <h3 className="text-base md:text-lg font-bold text-white leading-snug">
-                        {exp.title}
-                      </h3>
-                    </div>
+                    <h3 className="text-base md:text-lg font-bold text-white leading-snug">
+                      {exp.title}
+                    </h3>
                     <p className="text-xs sm:text-sm text-zinc-400 font-medium mt-0.5">{exp.company}</p>
                   </div>
 
