@@ -130,7 +130,6 @@ function InterlockingPair({
 
       {/* Top-Right (spans rows 1-2): Top Project Title, Desc, Tech, Actions */}
       <div className="sm:col-start-2 sm:row-start-1 sm:row-span-2 p-5 sm:pl-4 border-b border-white/10 relative flex flex-col justify-between gap-4">
-        {/* Vertical step divider in the overlap zone */}
         <div
           aria-hidden="true"
           className="hidden sm:block absolute left-0 bottom-0 top-[42%] w-px bg-white/10"
@@ -175,7 +174,6 @@ function InterlockingPair({
 }
 
 export default function ProjectGrid({ projects }: { projects: ProjectItem[] }) {
-  // Group into blocks of up to 4 projects: left column [0, 2], right column [1, 3]
   const blocks: { leftTop: ProjectItem; leftBottom?: ProjectItem; rightTop?: ProjectItem; rightBottom?: ProjectItem }[] = [];
 
   for (let i = 0; i < projects.length; i += 4) {
