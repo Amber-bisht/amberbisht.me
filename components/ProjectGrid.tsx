@@ -86,7 +86,7 @@ function InterlockingPair({
   if (!bottom) {
     return (
       <div className="p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start">
-        <div className="sm:w-[46%] shrink-0 rounded-2xl overflow-hidden bg-neutral-950 border border-white/10">
+        <div className="sm:w-[46%] shrink-0 overflow-hidden bg-neutral-950 border border-white/10">
           <Image
             src={top.image || 'https://placehold.co/800x500/1a1a1a/FFF?text=Project'}
             alt={top.title}
@@ -112,28 +112,29 @@ function InterlockingPair({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-[46%_54%]">
+    <div className="grid grid-cols-1 sm:grid-cols-[46%_54%] sm:grid-rows-[auto_1fr_auto] h-full">
       {/* Top-Left: Top Project Image */}
-      <div className="sm:col-start-1 sm:row-start-1 p-5 sm:pr-3 sm:pb-4 border-b border-white/10 flex items-start">
-        <div className="w-full rounded-2xl overflow-hidden bg-neutral-950 border border-white/10">
+      <div className="sm:col-start-1 sm:row-start-1 p-5 sm:pr-4 sm:pb-4 border-b border-white/10 flex items-start">
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-950 border border-white/10">
           <Image
             src={top.image || 'https://placehold.co/800x500/1a1a1a/FFF?text=Project'}
             alt={top.title}
-            width={800}
-            height={500}
+            fill
             sizes="(max-width: 640px) 100vw, 280px"
-            className="w-full h-auto object-contain"
+            className="object-cover object-top"
             priority={priorityTop}
           />
         </div>
       </div>
 
+      {/* Exact vertical step divider spanning Row 2 (overlap between Bottom-Left Text & Top-Right Text) */}
+      <div
+        aria-hidden="true"
+        className="hidden sm:block sm:col-start-1 sm:row-start-2 border-r border-white/10 pointer-events-none"
+      />
+
       {/* Top-Right (spans rows 1-2): Top Project Title, Desc, Tech, Actions */}
-      <div className="sm:col-start-2 sm:row-start-1 sm:row-span-2 p-5 sm:pl-4 border-b border-white/10 relative flex flex-col justify-between gap-4">
-        <div
-          aria-hidden="true"
-          className="hidden sm:block absolute left-0 bottom-0 top-[42%] w-px bg-white/10"
-        />
+      <div className="sm:col-start-2 sm:row-start-1 sm:row-span-2 p-5 sm:pl-4 border-b border-white/10 flex flex-col justify-between gap-4">
         <div>
           <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2">
             {top.title}
@@ -157,15 +158,14 @@ function InterlockingPair({
       </div>
 
       {/* Bottom-Right (row 3): Bottom Project Image */}
-      <div className="sm:col-start-2 sm:row-start-3 p-5 sm:pl-3 sm:pt-4 flex items-end">
-        <div className="w-full rounded-2xl overflow-hidden bg-neutral-950 border border-white/10">
+      <div className="sm:col-start-2 sm:row-start-3 p-5 sm:pl-4 sm:pt-4 flex items-end">
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-950 border border-white/10">
           <Image
             src={bottom.image || 'https://placehold.co/800x500/1a1a1a/FFF?text=Project'}
             alt={bottom.title}
-            width={800}
-            height={500}
+            fill
             sizes="(max-width: 640px) 100vw, 280px"
-            className="w-full h-auto object-contain"
+            className="object-cover object-top"
           />
         </div>
       </div>
