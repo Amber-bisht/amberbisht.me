@@ -2,7 +2,8 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ReactNode, useState, useEffect } from 'react';
-import { FaHome, FaFolder, FaEnvelope, FaLayerGroup, FaBriefcase, FaMusic, FaPause } from 'react-icons/fa';
+import { FaHome, FaFolder, FaEnvelope, FaLayerGroup, FaBriefcase, FaLinkedin, FaGithub, FaTwitter, FaMusic, FaPause, FaInstagram, FaYoutube } from 'react-icons/fa';
+import { SiGmail, SiHuggingface } from 'react-icons/si';
 import data from '../data/data.json';
 import { Navbar, NavBody, NavItems, NavbarLogo, MobileNav, MobileNavHeader, MobileNavMenu, MobileNavToggle } from './Navbar';
 import FooterCrowd from './FooterCrowd';
@@ -165,6 +166,52 @@ const Layout = ({ children, title = data.seo.title }: LayoutProps) => {
             </main>
 
             <footer className="site-footer relative z-10 mt-20">
+                <div className="footer-strip">
+                    <div className="footer-wrap footer-strip-inner">
+                        <Link href="/" className="footer-strip-brand">
+                            {data.about.name}
+                        </Link>
+
+                        <nav aria-label="Footer navigation" className="footer-strip-nav">
+                            {navItems.map((item) => (
+                                <Link key={item.name} href={item.href}>
+                                    {item.name}
+                                </Link>
+                            ))}
+                        </nav>
+
+                        <div className="footer-strip-socials">
+                            <a href={data.contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                                <FaLinkedin size={16} aria-hidden="true" />
+                            </a>
+                            <a href={data.contact.twitter} target="_blank" rel="noreferrer" aria-label="Twitter">
+                                <FaTwitter size={16} aria-hidden="true" />
+                            </a>
+                            {data.contact.instagram && (
+                                <a href={data.contact.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
+                                    <FaInstagram size={16} aria-hidden="true" />
+                                </a>
+                            )}
+                            {data.contact.youtube && (
+                                <a href={data.contact.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
+                                    <FaYoutube size={16} aria-hidden="true" />
+                                </a>
+                            )}
+                            {(data.contact as any).huggingface && (
+                                <a href={(data.contact as any).huggingface} target="_blank" rel="noreferrer" aria-label="HuggingFace">
+                                    <SiHuggingface size={16} aria-hidden="true" />
+                                </a>
+                            )}
+                            <a href={data.contact.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                                <FaGithub size={16} aria-hidden="true" />
+                            </a>
+                            <a href={`mailto:${data.contact.email}`} aria-label="Email">
+                                <SiGmail size={16} aria-hidden="true" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <FooterCrowd />
             </footer>
 

@@ -1,167 +1,146 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { FaLinkedin, FaGithub, FaTwitter, FaInstagram, FaYoutube } from 'react-icons/fa';
 import { SiHuggingface } from 'react-icons/si';
 
-import Image from 'next/image';
-import Link from 'next/link';
-
 interface HeroProps {
-    data: {
-        about: {
-            name: string;
-            title: string;
-            description: string;
-            location?: string;
-        };
-        contact: {
-            github: string;
-            linkedin: string;
-            twitter: string;
-            email: string;
-            instagram?: string;
-            youtube?: string;
-            huggingface?: string;
-        };
+  data: {
+    about: {
+      name: string;
+      title: string;
+      description?: string;
+      location?: string;
+      fallbackRepos?: number;
     };
+    contact: {
+      github: string;
+      linkedin: string;
+      twitter: string;
+      email: string;
+      cal?: string;
+      instagram?: string;
+      youtube?: string;
+      huggingface?: string;
+    };
+  };
 }
 
 const Hero = ({ data }: HeroProps) => {
+  const calUrl = data.contact.cal || `mailto:${data.contact.email}`;
+  const repoCount = data.about.fallbackRepos ?? 33;
+  const socialLinks = [
+    { name: 'LinkedIn', icon: FaLinkedin, url: data.contact.linkedin },
+    { name: 'Twitter', icon: FaTwitter, url: data.contact.twitter },
+    { name: 'GitHub', icon: FaGithub, url: data.contact.github },
+    ...(data.contact.instagram ? [{ name: 'Instagram', icon: FaInstagram, url: data.contact.instagram }] : []),
+    ...(data.contact.youtube ? [{ name: 'YouTube', icon: FaYoutube, url: data.contact.youtube }] : []),
+    ...(data.contact.huggingface ? [{ name: 'HuggingFace', icon: SiHuggingface, url: data.contact.huggingface }] : []),
+  ];
 
-    const socialLinks = [
-        {
-            name: 'LinkedIn',
-            icon: FaLinkedin,
-            url: data.contact.linkedin,
-            color: '#0a66c2',
-        },
-        {
-            name: 'Twitter',
-            icon: FaTwitter,
-            url: data.contact.twitter,
-            color: '#1da1f2',
-        },
-        {
-            name: 'Instagram',
-            icon: FaInstagram,
-            url: data.contact.instagram || '#',
-            color: '#e1306c',
-        },
-        {
-            name: 'YouTube',
-            icon: FaYoutube,
-            url: data.contact.youtube || '#',
-            color: '#ff0000',
-        },
-        {
-            name: 'HuggingFace',
-            icon: SiHuggingface,
-            url: data.contact.huggingface || '#',
-            color: '#ff9d00',
-        },
-        {
-            name: 'GitHub',
-            icon: FaGithub,
-            url: data.contact.github,
-            color: '#181717',
-        }
-    ];
+  return (
+    <section className="relative py-8 md:py-12 px-6 md:px-12 max-w-7xl mx-auto">
+      <div className="relative w-full bg-neutral-900/50 text-white rounded-3xl border border-white/10 shadow-2xl backdrop-blur-sm overflow-hidden min-h-[540px] md:min-h-[580px] flex flex-col justify-between p-6 sm:p-8 md:p-10">
+        {/* Background depth: watermark, concentric ring, and ambient glow */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[22vw] md:text-[180px] font-extrabold tracking-tighter text-white/[0.03] leading-none whitespace-nowrap"
+        >
+          AMBER.
+        </span>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[-60px] left-1/2 -translate-x-1/2 w-[380px] h-[380px] md:w-[440px] md:h-[440px] rounded-full border border-white/[0.06]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[420px] h-[420px] rounded-full bg-white/[0.05] blur-3xl"
+        />
 
-    return (
-        <section className="relative min-h-[60vh] flex flex-col items-center justify-center py-8 px-4 md:px-8 max-w-7xl mx-auto">
-            {/* Top Header Section */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 w-full max-w-7xl">
+        {/* Floating Action Pills */}
+        <div className="relative z-10 flex flex-col gap-3">
+          <div className="flex justify-center">
+            <Link
+              href="/blog"
+              className="group inline-flex items-center gap-2 bg-white/5 hover:bg-white text-white hover:text-neutral-950 border border-white/15 rounded-xl px-5 py-2.5 text-sm font-medium backdrop-blur-md transition-all duration-200"
+            >
+              <span>Check out blogs</span>
+              <ArrowUpRight size={15} className="opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+            </Link>
+          </div>
 
-                {/* 1. Profile Image Card (Tall) */}
-                <div className="md:col-span-1 md:row-span-2 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 backdrop-blur-sm relative overflow-hidden flex items-center justify-center group outline outline-1 outline-white/5 w-full max-w-sm mx-auto md:max-w-none md:mx-0">
-
-
-                    <div className="relative w-52 h-52 md:w-52 md:h-52 overflow-hidden rounded-2xl z-10 border border-white/10 shadow-2xl">
-                        <Image
-                            src="/amberbisht.webp"
-                            alt={data.about.name}
-                            fill
-                            sizes="(max-width: 768px) 200px, 200px"
-                            className="object-cover transition-transform duration-500 group-hover:scale-110"
-                            priority
-                            quality={60}
-                        />
-                    </div>
-                </div>
-
-                {/* 2. Personal Data Card */}
-                <div className="md:col-span-3 bg-neutral-900/50 border border-white/5 rounded-3xl p-8 backdrop-blur-sm relative overflow-hidden flex flex-col justify-center">
-
-                    <div className="relative z-10">
-                        <div className="flex items-center gap-6 mb-2">
-                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tighter uppercase">
-                                {data.about.name}
-                            </h1>
-                        </div>
-
-                        <div className="flex items-center gap-2 text-xs sm:text-sm md:text-sm lg:text-base text-white/90 font-mono">
-                            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse shrink-0" />
-                            <div className="uppercase tracking-widest font-bold">{data.about.title}</div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 3. Social Icons Card */}
-                <div className="md:col-span-1 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 backdrop-blur-sm relative overflow-hidden">
-
-
-                    <div className="relative z-10 flex justify-around items-center w-full h-full">
-                        {socialLinks.map((link) => (
-                            <a
-                                key={link.name}
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-8 h-8 rounded-lg bg-white flex items-center justify-center transition-all duration-300 hover:scale-115 focus:scale-115 outline-none shadow-md"
-                                aria-label={link.name}
-                                title={link.name}
-                            >
-                                <link.icon size={16} style={{ color: link.color }} aria-hidden="true" />
-                            </a>
-                        ))}
-                    </div>
-                </div>
-
-                {/* 4. Quick Actions Card */}
-                <div className="md:col-span-2 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 backdrop-blur-sm relative overflow-hidden flex items-center gap-4">
-
-
-                    <Link
-                        href="/blog"
-                        className="relative z-10 flex-1 bg-neutral-100 text-neutral-950 font-bold py-3 px-6 rounded-2xl text-center hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] active:scale-95 uppercase text-sm tracking-widest"
-                    >
-                        Read Blog
-                    </Link>
-                    <a
-                        href={`mailto:${data.contact.email}`}
-                        className="relative z-10 flex-1 bg-neutral-800/50 text-white font-bold py-3 px-6 rounded-2xl text-center border border-white/10 hover:bg-neutral-800 transition-all duration-300 active:scale-95 uppercase text-sm tracking-widest"
-                    >
-                        Contact Me
-                    </a>
-                </div>
-
-                {/* 5. Description Card */}
-                <div className="md:col-span-4 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 md:p-8 backdrop-blur-sm relative overflow-hidden group">
-
-                    <div className="relative z-10 space-y-3 text-sm md:text-base lg:text-lg font-mono leading-relaxed text-white">
-                        {(data.about.description || "").split('\n\n').map((paragraph: string, idx: number) => (
-                            <p key={idx} className="leading-relaxed">
-                                {paragraph}
-                            </p>
-                        ))}
-                    </div>
-                </div>
-
+          {/* Mid Floating Pills */}
+          <div className="w-full flex flex-col sm:flex-row items-center justify-center md:justify-between gap-3 md:mt-14 md:px-4 lg:px-10">
+            <div className="flex flex-col items-center md:items-start gap-2 w-full sm:w-auto">
+              <a
+                href={`mailto:${data.contact.email}`}
+                className="group inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white text-white hover:text-neutral-950 border border-white/15 rounded-xl px-6 py-2.5 text-sm font-medium backdrop-blur-md transition-all duration-200 w-full sm:w-auto"
+              >
+                <span>Contact me</span>
+                <ArrowUpRight size={15} className="opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+              </a>
+              <span className="hidden md:inline-block text-[11px] font-mono text-zinc-500 px-1">
+                {repoCount}+ public repos shipped
+              </span>
             </div>
 
-            {/* Background elements - Subtle red glow at edges */}
-            <div className="absolute top-1/4 -left-20 w-80 h-80 bg-makima-red/5 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-makima-red/5 blur-[120px] rounded-full pointer-events-none" />
-        </section>
-    );
+            <a
+              href={calUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white text-white hover:text-neutral-950 border border-white/15 rounded-xl px-5 py-2.5 text-sm font-medium backdrop-blur-md transition-all duration-200 text-center max-w-[260px] w-full sm:w-auto leading-snug"
+            >
+              <span>Book 15 min consultation for project</span>
+              <ArrowUpRight size={15} className="shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        {/* Center-Bottom Transparent Portrait */}
+        <div className="relative mx-auto mt-6 md:mt-0 md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2 w-64 h-64 sm:w-72 sm:h-72 md:w-[370px] md:h-[370px] pointer-events-none select-none z-0">
+          <Image
+            src="/hero-portrait.webp"
+            alt={data.about.name}
+            fill
+            sizes="(max-width: 768px) 288px, 370px"
+            className="object-contain object-bottom drop-shadow-[0_12px_32px_rgba(0,0,0,0.85)]"
+            priority
+          />
+        </div>
+
+        {/* Bottom Row: Identity + Short Desc (Left) & Social Logos (Right) */}
+        <div className="relative z-10 mt-4 md:mt-auto flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div className="text-center md:text-left max-w-sm mx-auto md:mx-0">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-none mb-2 uppercase">
+              {data.about.name}
+            </h1>
+            <p className="text-sm sm:text-base font-mono text-zinc-300 leading-snug mb-2 md:border-l-2 md:border-red-600 md:pl-3">
+              AI Engineering · Full Stack
+            </p>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Building resilient backend systems, AI pipelines, and production web platforms.
+            </p>
+          </div>
+
+          <div className="flex items-center justify-center md:justify-end gap-2.5">
+            {socialLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.name}
+                title={link.name}
+                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:bg-white/15 flex items-center justify-center transition-colors"
+              >
+                <link.icon size={16} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Hero;

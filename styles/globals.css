@@ -130,10 +130,71 @@ h6 {
   background: #000;
   box-sizing: border-box;
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  height: clamp(380px, 54svh, 520px);
-  min-height: 360px;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: clamp(420px, 60svh, 580px);
+  min-height: 400px;
   overflow: clip;
+}
+
+.footer-strip {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #000;
+  padding-block: 14px;
+}
+
+.footer-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-strip-brand {
+  color: #f8f7f4;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer-strip-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-strip-nav a {
+  color: #b5b5b5;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.footer-strip-nav a:hover {
+  color: #f8f7f4;
+}
+
+.footer-strip-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-strip-socials a {
+  color: #b5b5b5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.footer-strip-socials a:hover {
+  color: #f8f7f4;
+  transform: translateY(-1px);
 }
 
 .site-footer h2,
