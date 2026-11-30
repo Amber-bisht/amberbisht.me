@@ -161,32 +161,6 @@
             "tag": "Personal Project"
         },
         {
-            "id": 7,
-            "title": "DistroPay \u2013 P2P UPI Payment Gateway",
-            "slug": "distropay",
-            "description": "A P2P UPI payment gateway that lets users pay directly to the owner without intermediary delays or percentage charges. No business PAN card or GST number required. Provides API access, a hosted payment screen, real-time payment verification, and webhook callbacks \u2014 built for easy integration.",
-            "features": [
-                "Direct P2P UPI payments \u2014 zero percentage cuts, no secondary delays",
-                "No business PAN card or GST number required for onboarding",
-                "Simple REST API for seamless integration into any product",
-                "Hosted payment screen \u2014 redirect users, collect payment, redirect back",
-                "Real-time payment verification via polling or webhook callback",
-                "Google OAuth for secure merchant authentication"
-            ],
-            "technologies": [
-                "Next.js",
-                "Hono",
-                "Bun",
-                "Prisma",
-                "PostgreSQL",
-                "Google OAuth"
-            ],
-            "image": "/images/projects/distropay.online.png",
-            "github": "",
-            "live": "https://distropay.online",
-            "tag": "Personal Project"
-        },
-        {
             "id": 8,
             "title": "Automation \u2013 Visual Workflow Node Editor",
             "slug": "automation",
