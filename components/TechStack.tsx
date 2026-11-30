@@ -50,9 +50,21 @@ import {
     SiGithubactions,
     SiSentry,
     SiGooglemaps,
-    SiGooglegemini
+    SiGooglegemini,
+    SiHuggingface,
+    SiLangchain,
+    SiOllama,
+    SiFastapi,
+    SiGraphql,
+    SiVercel,
+    SiDrizzle
 } from 'react-icons/si';
-import { FaServer, FaCode, FaLock, FaSpaceShuttle, FaMousePointer, FaRobot, FaBrain, FaSearch, FaEnvelope, FaCogs } from 'react-icons/fa';
+import {
+    FaServer, FaCode, FaLock, FaSpaceShuttle, FaMousePointer, FaRobot,
+    FaBrain, FaSearch, FaEnvelope, FaCogs, FaBolt, FaDatabase, FaPlug,
+    FaProjectDiagram, FaRoute, FaUsers, FaLayerGroup, FaVectorSquare,
+    FaSortAmountUp, FaChartLine, FaCheckDouble, FaShieldAlt, FaMicrophone, FaGlobe
+} from 'react-icons/fa';
 import { GiRabbit } from 'react-icons/gi';
 import Image from 'next/image';
 
@@ -178,7 +190,30 @@ const IconData: { [key: string]: { icon: any; color: string; className?: string 
     SiGooglemaps: { icon: SiGooglemaps, color: "#4285F4" },
     FaEnvelope: { icon: FaEnvelope, color: "#EA4335" },
     SiGooglegemini: { icon: SiGooglegemini, color: "#8E75B2" },
-    FaCogs: { icon: FaCogs, color: "#38bdf8" }
+    FaCogs: { icon: FaCogs, color: "#38bdf8" },
+    CustomAntigravity: { icon: CustomAntigravityIcon, color: "#ffffff" },
+    CustomCursor: { icon: CustomCursorIcon, color: "#cbd5e1" },
+    SiHuggingface: { icon: SiHuggingface, color: "#FFD21E" },
+    SiLangchain: { icon: SiLangchain, color: "#1C3C3C" },
+    SiOllama: { icon: SiOllama, color: "#ffffff" },
+    SiFastapi: { icon: SiFastapi, color: "#009688" },
+    SiGraphql: { icon: SiGraphql, color: "#E10098" },
+    SiVercel: { icon: SiVercel, color: "#ffffff" },
+    SiDrizzle: { icon: SiDrizzle, color: "#C5F74F" },
+    FaBolt: { icon: FaBolt, color: "#F55036" },
+    FaDatabase: { icon: FaDatabase, color: "#60A5FA" },
+    FaPlug: { icon: FaPlug, color: "#A78BFA" },
+    FaProjectDiagram: { icon: FaProjectDiagram, color: "#38BDF8" },
+    FaRoute: { icon: FaRoute, color: "#F472B6" },
+    FaUsers: { icon: FaUsers, color: "#FB923C" },
+    FaLayerGroup: { icon: FaLayerGroup, color: "#FACC15" },
+    FaVectorSquare: { icon: FaVectorSquare, color: "#34D399" },
+    FaSortAmountUp: { icon: FaSortAmountUp, color: "#818CF8" },
+    FaChartLine: { icon: FaChartLine, color: "#2DD4BF" },
+    FaCheckDouble: { icon: FaCheckDouble, color: "#4ADE80" },
+    FaShieldAlt: { icon: FaShieldAlt, color: "#F87171" },
+    FaMicrophone: { icon: FaMicrophone, color: "#C084FC" },
+    FaGlobe: { icon: FaGlobe, color: "#60A5FA" }
 };
 
 interface TechStackProps {
@@ -241,31 +276,31 @@ const TechStack = ({ data }: TechStackProps) => {
                 </div>
             </div>
 
-            {/* DevOps Card - BOTTOM LEFT (WIDER: 7 COLS) */}
-            <div className="md:col-span-7 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 md:p-8 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-96 h-96 bg-makima-red/5 blur-[100px] rounded-full pointer-events-none -ml-32 -mt-32" />
-
-                <div className="relative z-10">
-                    <div className="flex items-center gap-2 mb-6">
-                        <div className="w-1.5 h-6 bg-makima-red rounded-full" />
-                        <h3 className="text-xl font-bold text-white tracking-tight uppercase">DevOps & Infrastructure</h3>
-                    </div>
-                    {renderTechGrid(data.devOpsLearning)}
-                </div>
-            </div>
-
-            {/* AI Card - BOTTOM RIGHT (5 COLS) */}
+            {/* AI Card - BOTTOM LEFT (WIDER: 8 COLS) */}
             {data.ai && (
-                <div className="md:col-span-5 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 md:p-8 relative overflow-hidden">
+                <div className="md:col-span-8 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 md:p-8 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-96 h-96 bg-makima-red/5 blur-[100px] rounded-full pointer-events-none -ml-32 -mt-32" />
+
                     <div className="relative z-10">
                         <div className="flex items-center gap-2 mb-6">
                             <div className="w-1.5 h-6 bg-makima-red rounded-full" />
-                            <h3 className="text-xl font-bold text-white tracking-tight uppercase">GEN AI & AI TOOLS</h3>
+                            <h3 className="text-xl font-bold text-white tracking-tight uppercase">GEN AI &amp; AI TOOLS</h3>
                         </div>
                         {renderTechGrid(data.ai)}
                     </div>
                 </div>
             )}
+
+            {/* DevOps Card - BOTTOM RIGHT (4 COLS) */}
+            <div className="md:col-span-4 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 md:p-8 relative overflow-hidden">
+                <div className="relative z-10">
+                    <div className="flex items-center gap-2 mb-6">
+                        <div className="w-1.5 h-6 bg-makima-red rounded-full" />
+                        <h3 className="text-xl font-bold text-white tracking-tight uppercase">DevOps &amp; Infrastructure</h3>
+                    </div>
+                    {renderTechGrid(data.devOpsLearning)}
+                </div>
+            </div>
         </div>
     );
 };

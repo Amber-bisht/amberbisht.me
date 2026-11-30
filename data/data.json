@@ -3,7 +3,7 @@
         "name": "Amber Bisht",
         "gender": "Male",
         "title": "Full-Stack Engineer | Backend Systems | Cloud Infrastructure",
-        "description": "I'm someone who can single-handedly manage the server, code, product, and UI. Throw anything at me — I can deep-dive into it and fix every bit.\n\nI love working with AI — yup, I read every line of its thinking lol.\n\nMy primary stack is Next.js, Bun, TypeScript, PostgreSQL, Docker, and AWS — still exploring every new tech and field.\n\nI'm interested in backend-heavy SDE roles where I can work on difficult engineering problems rather than spending six hours figuring out how to center a div lol.",
+        "description": "I'm someone who can single-handedly manage the server, code, product, and UI. Throw anything at me \u2014 I can deep-dive into it and fix every bit.\n\nI love working with AI \u2014 yup, I read every line of its thinking lol.\n\nMy primary stack is Next.js, Bun, TypeScript, PostgreSQL, Docker, and AWS \u2014 still exploring every new tech and field.\n\nI'm interested in backend-heavy SDE roles where I can work on difficult engineering problems rather than spending six hours figuring out how to center a div lol.",
         "location": "Uttarakhand, IND",
         "image": "/amberbisht.webp",
         "fallbackRepos": 33,
@@ -76,13 +76,13 @@
         },
         {
             "id": 3,
-            "title": "AES-128 LMS – Secure Scalable Learning Platform",
+            "title": "AES-128 LMS \u2013 Secure Scalable Learning Platform",
             "slug": "aes-128-lms",
-            "description": "A full-stack LMS with TypeScript, React (Next.js) and Node.js microservices, backed by PostgreSQL + Prisma ORM, supporting secure multi-quality HLS streaming (480p–1080p).",
+            "description": "A full-stack LMS with TypeScript, React (Next.js) and Node.js microservices, backed by PostgreSQL + Prisma ORM, supporting secure multi-quality HLS streaming (480p\u20131080p).",
             "features": [
                 "Full-stack LMS with microservices architecture",
                 "PostgreSQL + Prisma ORM integration",
-                "Multi-quality HLS streaming (480p–1080p)",
+                "Multi-quality HLS streaming (480p\u20131080p)",
                 "Serverless pipeline (AWS Lambda + FFmpeg) for transcoding",
                 "AES-128 encryption for video content",
                 "Secure delivery with CloudFront signed URLs & private S3",
@@ -162,14 +162,14 @@
         },
         {
             "id": 7,
-            "title": "DistroPay – P2P UPI Payment Gateway",
+            "title": "DistroPay \u2013 P2P UPI Payment Gateway",
             "slug": "distropay",
-            "description": "A P2P UPI payment gateway that lets users pay directly to the owner without intermediary delays or percentage charges. No business PAN card or GST number required. Provides API access, a hosted payment screen, real-time payment verification, and webhook callbacks — built for easy integration.",
+            "description": "A P2P UPI payment gateway that lets users pay directly to the owner without intermediary delays or percentage charges. No business PAN card or GST number required. Provides API access, a hosted payment screen, real-time payment verification, and webhook callbacks \u2014 built for easy integration.",
             "features": [
-                "Direct P2P UPI payments — zero percentage cuts, no secondary delays",
+                "Direct P2P UPI payments \u2014 zero percentage cuts, no secondary delays",
                 "No business PAN card or GST number required for onboarding",
                 "Simple REST API for seamless integration into any product",
-                "Hosted payment screen — redirect users, collect payment, redirect back",
+                "Hosted payment screen \u2014 redirect users, collect payment, redirect back",
                 "Real-time payment verification via polling or webhook callback",
                 "Google OAuth for secure merchant authentication"
             ],
@@ -188,12 +188,12 @@
         },
         {
             "id": 8,
-            "title": "Automation – Visual Workflow Node Editor",
+            "title": "Automation \u2013 Visual Workflow Node Editor",
             "slug": "automation",
-            "description": "An n8n-inspired visual automation platform with a drag-and-drop node editor. Supports Telegram bot integration, email (Resend) workflows, AI agents with RAG, and a Razorpay credit system for metered execution — all authenticated with Google OAuth.",
+            "description": "An n8n-inspired visual automation platform with a drag-and-drop node editor. Supports Telegram bot integration, email (Resend) workflows, AI agents with RAG, and a Razorpay credit system for metered execution \u2014 all authenticated with Google OAuth.",
             "features": [
                 "Drag-and-drop visual node editor for building automation workflows",
-                "Telegram bot integration — send messages, trigger flows on events",
+                "Telegram bot integration \u2014 send messages, trigger flows on events",
                 "Email automation via Resend for transactional and marketing workflows",
                 "AI agent integration with RAG (Retrieval-Augmented Generation) support",
                 "Razorpay credit system for metered, pay-as-you-go workflow execution",
@@ -219,17 +219,25 @@
     ],
     "experience": [
         {
+            "id": 4,
+            "title": "Master of Computer Applications (MCA)",
+            "company": "Postgraduate Degree",
+            "duration": "Ongoing",
+            "starttime": "2026",
+            "endtime": "Present",
+            "description": "Currently pursuing MCA, focusing on distributed systems and AI engineering.",
+            "tech used": []
+        },
+        {
             "id": 2,
-            "title": "Freelance SDE",
+            "title": "Independent Software Engineer",
             "company": "Self-Employed",
-            "logo": "/amberbisht.webp",
             "duration": "Ongoing",
             "starttime": "August 2025",
             "endtime": "Present",
-            "description": "Architecting and developing full-stack web platforms, resilient backend microservices, and automated cloud pipelines for global clients. Specializing in high-performance web applications, distributed APIs, and database architecture. Open for new contracts and engineering consultations — schedule a free 30-minute consultation call to discuss your software development requirements.",
+            "description": "Building full-stack web platforms, backend microservices, and cloud pipelines \u2014 worked with 10+ clients.",
             "link": "https://cal.com/amber-bisht-vbqicw/30min?overlayCalendar=true",
             "ctaText": "Book Free Consultation",
-            "linkNote": "Free 30-min call regarding software development",
             "tech used": [
                 "Next.js",
                 "TypeScript",
@@ -243,11 +251,10 @@
             "id": 1,
             "title": "Software Intern",
             "company": "Delonix Services",
-            "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWrpO0Y9WAxssIeqkxtSv45V0Eij3SFbuymTIor5lse6fGxucfTwEG35Q&s=10",
             "duration": "3 months",
             "starttime": "April 2025",
             "endtime": "July 2025",
-            "description": "I worked on a custom internal CRM system. It was a traveling sales CRM where we had to integrate external APIs in the CRM, display data well. Its primary stack was ReactJS - NodeJS Express for backend and MongoDB for storing leads. I mostly worked in backend integration and API creation, and making PDF designs via Puppeteer HTML ones. Also worked with my senior on moving from PM2 to Docker services to keep the same environment in both prod and dev. Also improved API latency by optimizing API calls, added a new role \"manager\" in the already existing RBAC, pagination, search, sorting, etc.",
+            "description": "Built backend APIs, Puppeteer PDFs, RBAC, and Dockerized services for an internal traveling sales CRM.",
             "tech used": [
                 "ReactJS",
                 "NodeJS",
@@ -256,6 +263,16 @@
                 "Docker",
                 "Puppeteer"
             ]
+        },
+        {
+            "id": 3,
+            "title": "Bachelor of Computer Applications (BCA)",
+            "company": "Undergraduate Degree",
+            "duration": "3 years",
+            "starttime": "2023",
+            "endtime": "2026",
+            "description": "Completed BCA with a focus on software engineering, databases, and web technologies.",
+            "tech used": []
         }
     ],
     "techStack": {
@@ -407,6 +424,18 @@
             {
                 "name": "SendGrid / Nodemailer",
                 "icon": "FaEnvelope"
+            },
+            {
+                "name": "FastAPI",
+                "icon": "SiFastapi"
+            },
+            {
+                "name": "Drizzle ORM",
+                "icon": "SiDrizzle"
+            },
+            {
+                "name": "GraphQL",
+                "icon": "SiGraphql"
             }
         ],
         "devOpsLearning": [
@@ -423,24 +452,8 @@
                 "icon": "SiGithubactions"
             },
             {
-                "name": "Jenkins",
-                "icon": "SiJenkins"
-            },
-            {
                 "name": "Git",
                 "icon": "SiGit"
-            },
-            {
-                "name": "Prometheus",
-                "icon": "SiPrometheus"
-            },
-            {
-                "name": "Grafana",
-                "icon": "SiGrafana"
-            },
-            {
-                "name": "Python",
-                "icon": "SiPython"
             },
             {
                 "name": "Bash",
@@ -451,14 +464,22 @@
                 "icon": "SiNginx"
             },
             {
-                "name": "Google Cloud Platform (GCP)",
-                "icon": "SiGooglecloud"
+                "name": "Kubernetes",
+                "icon": "SiKubernetes"
+            },
+            {
+                "name": "Terraform",
+                "icon": "SiTerraform"
+            },
+            {
+                "name": "Linux",
+                "icon": "SiLinux"
             }
         ],
         "ai": [
             {
                 "name": "Antigravity",
-                "icon": "FaSpaceShuttle"
+                "icon": "CustomAntigravity"
             },
             {
                 "name": "Claude Code",
@@ -469,20 +490,104 @@
                 "icon": "SiOpenai"
             },
             {
+                "name": "Cursor",
+                "icon": "CustomCursor"
+            },
+            {
+                "name": "Gemini API",
+                "icon": "SiGooglegemini"
+            },
+            {
+                "name": "Groq AI",
+                "icon": "FaBolt"
+            },
+            {
+                "name": "OpenRouter",
+                "icon": "FaRoute"
+            },
+            {
+                "name": "LangChain",
+                "icon": "SiLangchain"
+            },
+            {
+                "name": "LangGraph",
+                "icon": "FaProjectDiagram"
+            },
+            {
+                "name": "Mastra",
+                "icon": "FaRobot"
+            },
+            {
+                "name": "CrewAI",
+                "icon": "FaUsers"
+            },
+            {
+                "name": "MCP",
+                "icon": "FaPlug"
+            },
+            {
+                "name": "Vercel AI SDK",
+                "icon": "SiVercel"
+            },
+            {
+                "name": "Hugging Face",
+                "icon": "SiHuggingface"
+            },
+            {
+                "name": "Ollama",
+                "icon": "SiOllama"
+            },
+            {
                 "name": "RAG",
                 "icon": "FaBrain"
+            },
+            {
+                "name": "pgvector / Qdrant",
+                "icon": "FaDatabase"
+            },
+            {
+                "name": "ChromaDB / Pinecone",
+                "icon": "FaLayerGroup"
+            },
+            {
+                "name": "Embeddings",
+                "icon": "FaVectorSquare"
+            },
+            {
+                "name": "Hybrid Search",
+                "icon": "FaSearch"
+            },
+            {
+                "name": "Reranking",
+                "icon": "FaSortAmountUp"
             },
             {
                 "name": "Tool Calling",
                 "icon": "FaCogs"
             },
             {
-                "name": "Groq AI",
-                "icon": "SiOpenai"
+                "name": "Structured Outputs",
+                "icon": "FaCode"
             },
             {
-                "name": "Gemini API",
-                "icon": "SiGooglegemini"
+                "name": "Langfuse / LangSmith",
+                "icon": "FaChartLine"
+            },
+            {
+                "name": "AI Evals",
+                "icon": "FaCheckDouble"
+            },
+            {
+                "name": "Guardrails",
+                "icon": "FaShieldAlt"
+            },
+            {
+                "name": "Whisper",
+                "icon": "FaMicrophone"
+            },
+            {
+                "name": "Browser Agents",
+                "icon": "FaGlobe"
             }
         ]
     },
@@ -499,7 +604,7 @@
     },
     "certifications": [
         {
-            "name": "AWS Certified Solutions Architect – Associate",
+            "name": "AWS Certified Solutions Architect \u2013 Associate",
             "issuer": "Amazon Web Services",
             "date": "2026",
             "url": "#",
@@ -561,7 +666,7 @@
         },
         {
             "id": 3,
-            "title": "SBDS Service – Digital Cyber Cafe Platform",
+            "title": "SBDS Service \u2013 Digital Cyber Cafe Platform",
             "slug": "sbds-service",
             "description": "A complete end-to-end digital services and cyber cafe platform. Features role-based access control, Paytm payment gateway integration, custom service configurations, WhatsApp notifications, and third-party API integration for direct service bookings.",
             "features": [
@@ -614,7 +719,7 @@
         },
         {
             "id": 6,
-            "title": "TripBazaar – Premium Hotel Booking Platform",
+            "title": "TripBazaar \u2013 Premium Hotel Booking Platform",
             "slug": "tripbazaar",
             "description": "A modern, high-performance hotel booking platform designed for B2C and B2B users. Features multi-channel sourcing (RTX & OYO), ultra-fast search powered by Typesense, and integrated payments.",
             "features": [

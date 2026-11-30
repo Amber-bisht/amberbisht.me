@@ -100,23 +100,22 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
     return (
         <motion.div
             animate={{
-                backdropFilter: visible ? "blur(10px)" : "none",
-                boxShadow: visible
-                    ? "0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset"
-                    : "none",
-                width: visible ? "800px" : "100%",
-                y: visible ? 20 : 0,
-                paddingLeft: visible ? "20px" : "24px",
-                paddingRight: visible ? "20px" : "24px",
+                backdropFilter: "blur(12px)",
+                boxShadow:
+                    "0 8px 32px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.08) inset",
+                width: visible ? "760px" : "min(1180px, 92%)",
+                y: visible ? 16 : 12,
+                paddingLeft: "20px",
+                paddingRight: "20px",
             }}
             transition={{
                 type: "spring",
                 stiffness: 260,
-                damping: 20,
+                damping: 24,
             }}
             className={cn(
-                "relative z-[60] mx-auto hidden w-full px-4 py-2 md:flex flex-row items-center justify-between self-start rounded-full bg-transparent transition-all",
-                visible && "bg-neutral-900/60 backdrop-blur-md border border-white/10 shadow-2xl",
+                "relative z-[60] mx-auto hidden px-5 py-2 md:flex flex-row items-center justify-between self-start rounded-full bg-neutral-900/70 backdrop-blur-md border border-white/10 transition-colors",
+                visible && "bg-neutral-900/85 border-white/15 shadow-2xl",
                 className,
             )}
         >
@@ -138,13 +137,13 @@ export const NavItems = ({ items, className, onItemClick, visible }: NavItemsPro
             )}
         >
             {items.map((item, idx) => (
-                <a
-                    onMouseEnter={() => setHovered(idx)}
-                    onClick={onItemClick}
-                    className="relative px-4 py-2 text-neutral-400 hover:text-white transition-colors"
-                    key={`link-${idx}`}
-                    href={item.link}
-                >
+                    <a
+                        onMouseEnter={() => setHovered(idx)}
+                        onClick={onItemClick}
+                        className="relative px-4 py-2 text-zinc-300 hover:text-white transition-colors"
+                        key={`link-${idx}`}
+                        href={item.link}
+                    >
                     <AnimatePresence>
                         {hovered === idx && (
                             <motion.div
@@ -167,24 +166,23 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
     return (
         <motion.div
             animate={{
-                backdropFilter: visible ? "blur(10px)" : "none",
-                boxShadow: visible
-                    ? "0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset"
-                    : "none",
-                width: visible ? "90%" : "100%",
-                paddingRight: visible ? "12px" : "12px",
-                paddingLeft: visible ? "12px" : "12px",
-                borderRadius: visible ? "2rem" : "0",
-                y: visible ? 20 : 0,
+                backdropFilter: "blur(12px)",
+                boxShadow:
+                    "0 8px 32px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.08) inset",
+                width: visible ? "90%" : "92%",
+                paddingRight: "14px",
+                paddingLeft: "14px",
+                borderRadius: "1.5rem",
+                y: visible ? 16 : 12,
             }}
             transition={{
                 type: "spring",
-                stiffness: 200,
-                damping: 50,
+                stiffness: 220,
+                damping: 30,
             }}
             className={cn(
-                "relative z-50 mx-auto flex w-full flex-col items-center justify-between bg-transparent py-4 md:hidden transition-all",
-                visible && "bg-neutral-900/60 backdrop-blur-md border border-white/10",
+                "relative z-50 mx-auto flex flex-col items-center justify-between bg-neutral-900/70 backdrop-blur-md border border-white/10 py-3 md:hidden transition-colors",
+                visible && "bg-neutral-900/85 border-white/15 shadow-2xl",
                 className,
             )}
         >

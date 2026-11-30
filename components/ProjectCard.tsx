@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Github, ExternalLink, X, Youtube } from 'lucide-react';
+import { Github, ExternalLink, X, Youtube, ArrowUpRight, FileText } from 'lucide-react';
 import Image from 'next/image';
 import { getTechIcon } from '../utils/techIcons';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
+import styles from './ProjectCard.module.css';
 
 
 interface ProjectProps {
@@ -41,131 +42,58 @@ const ProjectCard = ({
         return () => setMounted(false);
     }, []);
 
+    const techSummary = (project.technologies || []).slice(0, 2).join(' · ') || project.tag || 'Project';
+
     return (
         <>
-            <div className={`group relative bg-neutral-900/50 border border-white/5 hover:border-makima-red/30 rounded-3xl overflow-hidden shadow-xl hover:shadow-[0_10px_30px_rgba(239,68,68,0.05)] transition-all duration-300 flex ${
-                isHorizontal ? "md:flex-row flex-col h-full" : "flex-col h-full"
-            }`}>
+            <button
+                type="button"
+                onClick={() => setIsInternalModalOpen(true)}
+                className={styles.folder}
+                aria-label={`Open ${project.title} details`}
+            >
+                <span className={styles.scene} aria-hidden="true">
+                    <span className={styles.back} />
 
+                    <span className={`${styles.paper} ${styles.paperBack}`}>
+                        <FileText size={16} aria-hidden="true" />
+                        <span>Project overview</span>
+                        <span className={styles.paperLines} />
+                    </span>
 
-                <div className="absolute top-0 right-0 w-32 h-32 bg-makima-red/5 blur-[40px] rounded-full pointer-events-none -mr-8 -mt-8 group-hover:bg-makima-red/10 transition-colors z-[1]" />
-
-                {/* Image Section */}
-                <div className={`relative overflow-hidden ${isHorizontal ? "md:w-2/5 w-full h-48 md:h-full" : "h-48 w-full"}`}>
-                    <div className="h-full w-full relative bg-white/5 border-4 md:border-8 border-black rounded-2xl overflow-hidden shadow-inner">
-                        <div className="absolute inset-0 bg-transparent z-10" />
-                        {project.tag && showTag && (
-                            <div className="absolute top-4 left-4 z-20 px-3 py-1 bg-black border border-white/10 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-lg">
-                                {project.tag}
-                            </div>
-                        )}
+                    <span className={`${styles.paper} ${styles.paperPreview}`}>
                         <Image
                             src={project.image || "https://placehold.co/600x400/1a1a1a/FFF?text=Project"}
-                            alt={project.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            className="object-cover object-top"
+                            alt=""
+                            width={600}
+                            height={360}
+                            sizes="(max-width: 768px) 75vw, 300px"
                             priority={priority}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-[5]" />
-                    </div>
-                </div>
+                        <span>{project.title}</span>
+                    </span>
 
-                {/* Content Section */}
-                <div className={`px-6 pb-6 pt-4 flex flex-col flex-grow ${isHorizontal ? "md:w-3/5" : ""}`}>
+                    <span className={`${styles.paper} ${styles.paperFront}`}>
+                        <FileText size={16} aria-hidden="true" />
+                        <span>Details &amp; source</span>
+                        <span className={styles.paperLines} />
+                    </span>
 
-                    {/* Title and Icons */}
-                    <div className="flex items-center justify-between mb-2">
-                        <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight">
-                            {project.title}
-                        </h3>
-                        <div className="flex items-center gap-2">
-                            {project.youtube && (
-                                <a
-                                    href={project.youtube}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-gray-400 hover:text-red-500 transition-colors p-1"
-                                    aria-label="YouTube Video"
-                                >
-                                    <Youtube size={20} />
-                                </a>
-                            )}
-                            {project.github && (
-                                <a
-                                    href={project.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-gray-400 hover:text-white transition-colors p-1"
-                                    aria-label="GitHub Repo"
-                                >
-                                    <Github size={20} />
-                                </a>
-                            )}
-                        </div>
-                    </div>
+                    <span className={styles.front}>
+                        <span className={styles.frontTitle}>{project.title}</span>
+                        <span className={styles.openIcon}>
+                            <ArrowUpRight size={18} aria-hidden="true" />
+                        </span>
+                    </span>
+                </span>
 
-                    <p className={`text-gray-400 text-sm leading-relaxed mb-4 ${isHorizontal ? "line-clamp-2 md:line-clamp-4" : "line-clamp-3"}`}>
-                        {project.description}
-                    </p>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-2 mb-6">
-                        {(project.technologies || []).slice(0, isHorizontal ? 4 : 6).map((tech) => {
-                            const { icon: Icon, color } = getTechIcon(tech);
-                            return (
-                                <span
-                                    key={tech}
-                                    className="px-2.5 py-1 bg-[#27272a] text-gray-300 text-[10px] font-medium rounded-full flex items-center gap-1.5"
-                                >
-                                    <Icon style={{ color: color }} className="text-xs" aria-hidden="true" />
-                                    {tech}
-                                </span>
-                            );
-                        })}
-                    </div>
-
-
-                    {/* Actions */}
-                    <div className={`mt-auto gap-3 grid ${
-                        project.live && project.youtube 
-                            ? "grid-cols-3" 
-                            : (project.live || project.youtube) 
-                                ? "grid-cols-2" 
-                                : "grid-cols-1"
-                    }`}>
-                        <button
-                            onClick={() => setIsInternalModalOpen(true)}
-                            className="flex items-center justify-center py-2 bg-white text-black text-xs font-semibold rounded-xl hover:bg-gray-200 transition-colors"
-                        >
-                            Details
-                        </button>
-
-                        {project.youtube && (
-                            <a
-                                href={project.youtube}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-center gap-1.5 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl transition-colors"
-                            >
-                                <Youtube size={14} />
-                                Video
-                            </a>
-                        )}
-
-                        {project.live && (
-                            <a
-                                href={project.live}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-center py-2 bg-[#27272a] text-white text-xs font-semibold rounded-xl hover:bg-[#3f3f46] transition-colors"
-                            >
-                                Live
-                            </a>
-                        )}
-                    </div>
-                </div>
-            </div>
+                <span className={styles.caption}>
+                    <span>{techSummary}</span>
+                    <span className={styles.captionAction}>
+                        View project <ArrowUpRight size={14} aria-hidden="true" />
+                    </span>
+                </span>
+            </button>
 
             {/* Modal */}
             {mounted && typeof document !== 'undefined' && createPortal(
