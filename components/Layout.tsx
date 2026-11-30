@@ -1,12 +1,11 @@
 import Head from 'next/head';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ReactNode, useState, useEffect } from 'react';
-import { FaHome, FaFolder, FaEnvelope, FaLayerGroup, FaBriefcase, FaLinkedin, FaGithub, FaTwitter, FaMusic, FaPause, FaInstagram, FaYoutube } from 'react-icons/fa';
-import { SiGmail, SiHuggingface } from 'react-icons/si';
+import { FaHome, FaFolder, FaEnvelope, FaLayerGroup, FaBriefcase, FaMusic, FaPause } from 'react-icons/fa';
 import data from '../data/data.json';
-import { Navbar, NavBody, NavItems, NavbarLogo, NavbarButton, MobileNav, MobileNavHeader, MobileNavMenu, MobileNavToggle } from './Navbar';
+import { Navbar, NavBody, NavItems, NavbarLogo, MobileNav, MobileNavHeader, MobileNavMenu, MobileNavToggle } from './Navbar';
+import FooterCrowd from './FooterCrowd';
 
 interface LayoutProps {
     children: ReactNode;
@@ -165,96 +164,8 @@ const Layout = ({ children, title = data.seo.title }: LayoutProps) => {
                 {children}
             </main>
 
-            <footer className="relative z-10 border-t border-white/10 pt-16 pb-8 px-4 md:px-8 mt-20 bg-black/20 backdrop-blur-md overflow-hidden">
-                {/* Background Image with Gradient Overlays */}
-                <div className="absolute inset-0 z-0">
-                    <Image
-                        src="/images/projects/amberbisht.webp"
-                        alt="Footer Background"
-                        fill
-                        className="object-cover object-[90%_center] opacity-35 md:opacity-70"
-                        priority={false}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-neutral-950/80" />
-                </div>
-
-                <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 relative z-10">
-                    {/* Column 1: Branding */}
-                    <div className="md:col-span-2">
-                        <Link href="/" className="text-2xl font-bold text-white tracking-tighter uppercase mb-4 block">
-                            {data.about.name}
-                        </Link>
-                        <p className="text-white/90 max-w-sm mb-6 text-sm leading-relaxed">
-                            {data.seo.footerTagline}
-                        </p>
-                        <div className="flex items-center gap-4">
-                            <a href={data.contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn Profile" className="text-white hover:text-white/80 transition-all duration-300 hover:scale-110">
-                                <FaLinkedin size={20} aria-hidden="true" />
-                            </a>
-                            <a href={data.contact.twitter} target="_blank" rel="noreferrer" aria-label="Twitter Profile" className="text-white hover:text-white/80 transition-all duration-300 hover:scale-110">
-                                <FaTwitter size={20} aria-hidden="true" />
-                            </a>
-                            {data.contact.instagram && (
-                                <a href={data.contact.instagram} target="_blank" rel="noreferrer" aria-label="Instagram Profile" className="text-white hover:text-white/80 transition-all duration-300 hover:scale-110">
-                                    <FaInstagram size={20} aria-hidden="true" />
-                                </a>
-                            )}
-                            {data.contact.youtube && (
-                                <a href={data.contact.youtube} target="_blank" rel="noreferrer" aria-label="YouTube Channel" className="text-white hover:text-white/80 transition-all duration-300 hover:scale-110">
-                                    <FaYoutube size={20} aria-hidden="true" />
-                                </a>
-                            )}
-                            {(data.contact as any).huggingface && (
-                                <a href={(data.contact as any).huggingface} target="_blank" rel="noreferrer" aria-label="HuggingFace Profile" className="text-white hover:text-white/80 transition-all duration-300 hover:scale-110">
-                                    <SiHuggingface size={20} aria-hidden="true" />
-                                </a>
-                            )}
-                            <a href={data.contact.github} target="_blank" rel="noreferrer" aria-label="GitHub Profile" className="text-white hover:text-white/80 transition-all duration-300 hover:scale-110">
-                                <FaGithub size={20} aria-hidden="true" />
-                            </a>
-                            <a href={`mailto:${data.contact.email}`} aria-label="Send Email" className="text-white hover:text-white/80 transition-all duration-300 hover:scale-110">
-                                <SiGmail size={20} aria-hidden="true" />
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Column 2: Navigation */}
-                    <div>
-                        <h4 className="text-white font-bold uppercase tracking-widest text-[10px] mb-6 px-2 border-l-2 border-red-600">Navigation</h4>
-                        <ul className="space-y-3">
-                            {navItems.map((item) => (
-                                <li key={item.name}>
-                                    <Link href={item.href} className="text-white/80 hover:text-white transition-colors text-xs uppercase tracking-wider">
-                                        {item.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Column 3: Contact Info */}
-                    <div>
-                        <h4 className="text-white font-bold uppercase tracking-widest text-[10px] mb-6 px-2 border-l-2 border-red-600">Contact</h4>
-                        <ul className="space-y-4 text-xs font-mono">
-                            <li className="text-white/90">
-                                <span className="block text-white font-bold mb-1 uppercase tracking-tighter">Email</span>
-                                <a href={`mailto:${data.contact.email}`} className="text-white hover:text-red-400 transition-colors break-all">
-                                    {data.contact.email}
-                                </a>
-                            </li>
-                            <li className="text-white/90">
-                                <span className="block text-white font-bold mb-1 uppercase tracking-tighter">Availability</span>
-                                <span className="text-green-500 animate-pulse">●</span> Open for Freelance
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-[0.2em] font-mono text-white/70 relative z-10">
-                    <p>
-                        © {new Date().getFullYear()} {data.about.name}
-                    </p>
-                </div>
+            <footer className="site-footer relative z-10 mt-20">
+                <FooterCrowd />
             </footer>
 
             {/* Global Music Aside Toggle */}
