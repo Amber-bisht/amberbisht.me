@@ -43,73 +43,73 @@ const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
             delay={idx * 0.06}
             className={`${span} bg-neutral-900/50 border border-white/10 hover:border-white/20 rounded-3xl p-5 md:p-6 flex flex-col justify-between transition-colors`}
           >
-              {isOngoing && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-makima-red/10 blur-[65px]"
-                />
-              )}
+            {isOngoing && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-makima-red/10 blur-[65px]"
+              />
+            )}
 
-              <div className="relative z-10">
-                <div className="flex items-start justify-between gap-3 mb-2.5">
-                  <div>
-                    <h3 className="text-base md:text-lg font-bold text-white leading-snug">
-                      {exp.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-400 font-medium mt-0.5">{exp.company}</p>
-                  </div>
-
-                  <div className="text-right text-xs font-mono shrink-0">
-                    <span className={`block ${isOngoing ? 'text-white' : 'text-zinc-300'}`}>
-                      {exp.starttime} – {exp.endtime}
-                    </span>
-                    <span className="text-zinc-400">{exp.duration}</span>
-                  </div>
+            <div className="relative z-10">
+              <div className="flex items-start justify-between gap-3 mb-2.5">
+                <div>
+                  <h3 className="text-base md:text-lg font-bold text-white leading-snug">
+                    {exp.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 font-medium mt-0.5">{exp.company}</p>
                 </div>
 
-                {exp.description && (
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                    {exp.description}
-                  </p>
-                )}
+                <div className="text-right text-xs font-mono shrink-0">
+                  <span className={`block ${isOngoing ? 'text-white' : 'text-zinc-300'}`}>
+                    {exp.starttime} – {exp.endtime}
+                  </span>
+                  <span className="text-zinc-400">{exp.duration}</span>
+                </div>
               </div>
 
-              {(techList.length > 0 || exp.link) && (
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-4 mt-2">
-                  {techList.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {techList.map((tech) => {
-                        const { icon: Icon, color } = getTechIcon(tech);
-                        return (
-                          <span
-                            key={tech}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/5 rounded-lg border border-white/5 text-[11px] text-zinc-300"
-                          >
-                            {Icon && <Icon style={{ color }} className="text-xs" aria-hidden="true" />}
-                            {tech}
-                          </span>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {exp.link && (
-                    <a
-                      href={exp.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white text-neutral-950 hover:bg-zinc-200 font-semibold text-xs rounded-lg transition-colors"
-                    >
-                      <Calendar size={13} aria-hidden="true" />
-                      <span>{exp.ctaText || 'Book Free Consultation'}</span>
-                      <ExternalLink size={12} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
+              {exp.description && (
+                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  {exp.description}
+                </p>
               )}
-            </SpotlightCard>
-          );
-        })}
+            </div>
+
+            {(techList.length > 0 || exp.link) && (
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-4 mt-2">
+                {techList.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {techList.map((tech) => {
+                      const { icon: Icon, color } = getTechIcon(tech);
+                      return (
+                        <span
+                          key={tech}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/5 rounded-lg border border-white/5 text-[11px] text-zinc-300"
+                        >
+                          {Icon && <Icon style={{ color }} className="text-xs" aria-hidden="true" />}
+                          {tech}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {exp.link && (
+                  <a
+                    href={exp.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white text-neutral-950 hover:bg-zinc-200 font-semibold text-xs rounded-lg transition-colors"
+                  >
+                    <Calendar size={13} aria-hidden="true" />
+                    <span>{exp.ctaText || 'Book Free Consultation'}</span>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            )}
+          </SpotlightCard>
+        );
+      })}
     </div>
   );
 };

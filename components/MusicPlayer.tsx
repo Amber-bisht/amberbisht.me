@@ -379,25 +379,32 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
         }
     }, [isGlobal, isPlayerReady, currentIndex]);
 
-    // Broadcast status (GLOBAL)
+    // Broadcast status (GLOBAL) & respond to status queries from newly mounted pages
     useEffect(() => {
-        if (isGlobal && typeof window !== 'undefined') {
-            window.dispatchEvent(new CustomEvent('music-status-update', { 
-                detail: { 
-                    title: currentTrack.title, 
-                    artist: currentTrack.artist,
-                    videoId: currentTrack.videoId,
-                    isPlaying,
-                    progress,
-                    currentTime,
-                    duration,
-                    trackIndex: currentIndex + 1,
-                    totalTracks: tracks.length,
-                    isPlayerReady,
-                    isBuffering
-                } 
-            }));
-        }
+        if (!isGlobal || typeof window === 'undefined') return;
+
+        const snapshot = {
+            title: currentTrack.title,
+            artist: currentTrack.artist,
+            videoId: currentTrack.videoId,
+            isPlaying,
+            progress,
+            currentTime,
+            duration,
+            trackIndex: currentIndex + 1,
+            totalTracks: tracks.length,
+            isPlayerReady,
+            isBuffering,
+        };
+        (window as any).__musicState = snapshot;
+
+        const broadcast = () => {
+            window.dispatchEvent(new CustomEvent('music-status-update', { detail: snapshot }));
+        };
+
+        broadcast();
+        window.addEventListener('music-request-status', broadcast);
+        return () => window.removeEventListener('music-request-status', broadcast);
     }, [isGlobal, currentIndex, isPlaying, progress, currentTime, duration, currentTrack, tracks.length, isPlayerReady, isBuffering]);
 
     // If global, only render the hidden player on client

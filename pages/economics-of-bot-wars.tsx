@@ -123,7 +123,6 @@ export default function EconomicsOfBotWarsPage() {
           {/* Minimalist Audio / Listen Bar with live audio playback */}
           <BlogAudioPlayer 
             audioSrc={['/bot1.mp3', '/bot2.mp3']} 
-            trackLabels={['Part 1', 'Part 2']}
             initialDuration={525} 
           />
         </div>

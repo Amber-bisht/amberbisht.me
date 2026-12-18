@@ -95,6 +95,14 @@ const Layout = ({ children, title = data.seo.title }: LayoutProps) => {
                 }));
             }
         };
+        // Hydrate immediately from global music state on route transitions
+        const snapshot = (window as any).__musicState;
+        if (snapshot) {
+            handleStatusUpdate({ detail: snapshot });
+        } else {
+            window.dispatchEvent(new CustomEvent('music-request-status'));
+        }
+
         window.addEventListener('music-status-update', handleStatusUpdate);
         return () => window.removeEventListener('music-status-update', handleStatusUpdate);
     }, []);

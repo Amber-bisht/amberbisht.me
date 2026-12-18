@@ -2,7 +2,7 @@ import { GetStaticProps } from 'next';
 import Layout from '@/components/Layout';
 import { getSortedPostsData, BlogPost } from '@/utils/blog';
 import Link from 'next/link';
-import { Calendar, Clock, ArrowUpRight, Volume2 } from 'lucide-react';
+import { Calendar, Clock, ArrowUpRight } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 
 interface BlogIndexProps {
@@ -30,7 +30,7 @@ export default function BlogIndex({ allPostsData }: BlogIndexProps) {
 
         {/* Blog Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
-          {allPostsData.map((post, index) => {
+          {allPostsData.map((post) => {
             const wordsPerMinute = 200;
             const wordCount = post.content ? post.content.split(/\s+/).length : 0;
             const fallbackReadingTime = Math.ceil(wordCount / wordsPerMinute);
@@ -48,7 +48,6 @@ export default function BlogIndex({ allPostsData }: BlogIndexProps) {
                     {/* Top Meta Row */}
                     <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-zinc-400 mb-5">
                       <div className="flex items-center gap-3">
-                        <span className="text-zinc-400">0{index + 1}</span>
                         {post.date && (
                           <span className="flex items-center gap-1.5">
                             <Calendar className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
@@ -61,10 +60,6 @@ export default function BlogIndex({ allPostsData }: BlogIndexProps) {
                         <span className="flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                           {displayReadTime}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] bg-white/5 border border-white/10 text-zinc-300 px-2.5 py-0.5 rounded-full">
-                          <Volume2 className="w-3 h-3 text-makima-red" aria-hidden="true" />
-                          <span>Audio</span>
                         </span>
                       </div>
                     </div>

@@ -203,15 +203,6 @@ export default function BlogAudioPlayer({
         {isPlaying ? <Pause size={13} /> : <Play size={13} className="ml-0.5" />}
       </button>
 
-      {/* Multi-track indicator if more than 1 part */}
-      {sources.length > 1 && (
-        <div className="flex items-center gap-1 font-mono text-[10px] bg-zinc-800/80 px-2 py-0.5 rounded text-zinc-300">
-          <span className="text-white font-semibold">{trackLabels[currentTrackIndex] || `Part ${currentTrackIndex + 1}`}</span>
-          <span className="text-zinc-500">/</span>
-          <span className="text-zinc-400">{sources.length}</span>
-        </div>
-      )}
-
       {/* Time Display */}
       <span className="font-mono text-[11px] text-zinc-400 shrink-0">
         {formatTime(globalCurrentTime)} / {formatTime(totalDuration)}
