@@ -4,18 +4,19 @@ import Section from '../components/Section';
 import data from '../data/data.json';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { Reveal } from '../components/MotionPrimitives';
 
 // ── Premium section heading ──────────────────────────────────────────────────
 function SectionHeading({ num, title, sub }: { num: string; title: string; sub?: string }) {
     return (
-        <div className="mb-6">
+        <Reveal className="mb-6">
             <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight leading-none">
                 {title}
             </h2>
             {sub && (
                 <p className="mt-3 text-white/60 text-sm md:text-base max-w-xl">{sub}</p>
             )}
-        </div>
+        </Reveal>
     );
 }
 

@@ -36,6 +36,7 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const observerRef = useRef<IntersectionObserver | null>(null);
     const pendingPlayRef = useRef(false);
+    const shouldAutoPlayNextRef = useRef(false);
     const loadYTRef = useRef<(() => void) | null>(null);
     const ytRequestedRef = useRef(false);
 
@@ -144,6 +145,7 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                             iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure');
                             iframe.setAttribute('title', 'YouTube Music Player');
                         }
+                        lastVideoId.current = currentTrack.videoId;
                         setDuration(event.target.getDuration());
                         setIsPlayerReady(true);
                         // Signal ready to UI components
@@ -163,11 +165,15 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                         } else if (event.data === 3) {
                             setIsPlaying(false);
                             setIsBuffering(true);
-                        } else if (event.data === 2 || event.data === 0 || event.data === 5) {
+                        } else if (event.data === 0) {
+                            shouldAutoPlayNextRef.current = true;
+                            setIsPlaying(false);
+                            setIsBuffering(true);
+                            handleNext();
+                        } else if (event.data === 2 || event.data === 5) {
                             setIsPlaying(false);
                             setIsBuffering(false);
                         }
-                        if (event.data === 0) handleNext();
                     }
                 }
             });
@@ -208,12 +214,28 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                     startTime = parseFloat(savedTime);
                 }
 
-                playerRef.current.loadVideoById({
-                    videoId: currentTrack.videoId,
-                    startSeconds: startTime
-                });
-                // Don't force-play on track change — respect current play state
-                if (!isPlaying) playerRef.current.pauseVideo();
+                const shouldPlay = shouldAutoPlayNextRef.current || isPlaying;
+                shouldAutoPlayNextRef.current = false;
+
+                if (shouldPlay) {
+                    setIsBuffering(true);
+                    playerRef.current.loadVideoById({
+                        videoId: currentTrack.videoId,
+                        startSeconds: startTime
+                    });
+                    playerRef.current.playVideo?.();
+                } else if (playerRef.current.cueVideoById) {
+                    playerRef.current.cueVideoById({
+                        videoId: currentTrack.videoId,
+                        startSeconds: startTime
+                    });
+                } else {
+                    playerRef.current.loadVideoById({
+                        videoId: currentTrack.videoId,
+                        startSeconds: startTime
+                    });
+                    playerRef.current.pauseVideo();
+                }
                 setProgress(0);
                 setCurrentTime(startTime);
                 lastVideoId.current = currentTrack.videoId;
@@ -267,6 +289,9 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
 
     const handleNext = () => {
         if (isGlobal) {
+            if (isPlaying || isBuffering) {
+                shouldAutoPlayNextRef.current = true;
+            }
             setCurrentIndex((prev) => (prev + 1) % tracks.length);
         } else {
             window.dispatchEvent(new CustomEvent('music-command', { detail: { action: 'next' } }));
@@ -275,6 +300,9 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
 
     const handlePrev = () => {
         if (isGlobal) {
+            if (isPlaying || isBuffering) {
+                shouldAutoPlayNextRef.current = true;
+            }
             setCurrentIndex((prev) => (prev - 1 + tracks.length) % tracks.length);
         } else {
             window.dispatchEvent(new CustomEvent('music-command', { detail: { action: 'prev' } }));

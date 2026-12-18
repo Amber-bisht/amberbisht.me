@@ -8,6 +8,7 @@ import data from '../data/data.json';
 import { Navbar, NavBody, NavItems, NavbarLogo, MobileNav, MobileNavHeader, MobileNavMenu, MobileNavToggle } from './Navbar';
 import FooterCrowd from './FooterCrowd';
 import { extractYouTubePalette, AlbumPalette } from '../utils/albumColors';
+import { ScrollProgressBar } from './MotionPrimitives';
 
 interface LayoutProps {
     children: ReactNode;
@@ -123,6 +124,7 @@ const Layout = ({ children, title = data.seo.title }: LayoutProps) => {
 
     return (
         <div className="min-h-screen bg-neutral-950 text-zinc-100 relative selection:bg-makima-gold selection:text-neutral-950 transition-colors duration-300 overflow-x-clip w-full max-w-[100vw]">
+            <ScrollProgressBar />
 
             {/* Layered Atmospheric Background */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">

@@ -3,6 +3,7 @@ import { SiHuggingface } from 'react-icons/si';
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { SpotlightCard, Magnetic } from './MotionPrimitives';
 
 interface HeroProps {
     data: {
@@ -71,9 +72,7 @@ const Hero = ({ data }: HeroProps) => {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 w-full max-w-7xl">
 
                 {/* 1. Profile Image Card (Tall) */}
-                <div className="md:col-span-1 md:row-span-2 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 backdrop-blur-sm relative overflow-hidden flex items-center justify-center group outline outline-1 outline-white/5 w-full max-w-sm mx-auto md:max-w-none md:mx-0">
-
-
+                <SpotlightCard immediate delay={0.04} className="md:col-span-1 md:row-span-2 bg-neutral-900/50 border border-white/5 hover:border-white/15 rounded-3xl p-6 backdrop-blur-sm flex items-center justify-center group outline outline-1 outline-white/5 w-full max-w-sm mx-auto md:max-w-none md:mx-0 transition-colors">
                     <div className="relative w-52 h-52 md:w-52 md:h-52 overflow-hidden rounded-2xl z-10 border border-white/10 shadow-2xl">
                         <Image
                             src="/amberbisht.webp"
@@ -85,11 +84,10 @@ const Hero = ({ data }: HeroProps) => {
                             quality={60}
                         />
                     </div>
-                </div>
+                </SpotlightCard>
 
                 {/* 2. Personal Data Card */}
-                <div className="md:col-span-3 bg-neutral-900/50 border border-white/5 rounded-3xl p-8 backdrop-blur-sm relative overflow-hidden flex flex-col justify-center">
-
+                <SpotlightCard immediate delay={0.1} className="md:col-span-3 bg-neutral-900/50 border border-white/5 hover:border-white/15 rounded-3xl p-8 backdrop-blur-sm flex flex-col justify-center transition-colors">
                     <div className="relative z-10">
                         <div className="flex items-center gap-6 mb-2">
                             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tighter uppercase">
@@ -102,12 +100,10 @@ const Hero = ({ data }: HeroProps) => {
                             <div className="uppercase tracking-widest font-bold">{data.about.title}</div>
                         </div>
                     </div>
-                </div>
+                </SpotlightCard>
 
                 {/* 3. Social Icons Card */}
-                <div className="md:col-span-1 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 backdrop-blur-sm relative overflow-hidden">
-
-
+                <SpotlightCard immediate delay={0.16} className="md:col-span-1 bg-neutral-900/50 border border-white/5 hover:border-white/15 rounded-3xl p-6 backdrop-blur-sm transition-colors">
                     <div className="relative z-10 flex justify-around items-center w-full h-full">
                         {socialLinks.map((link) => (
                             <a
@@ -115,7 +111,7 @@ const Hero = ({ data }: HeroProps) => {
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-8 h-8 rounded-lg bg-white flex items-center justify-center transition-all duration-300 hover:scale-115 focus:scale-115 outline-none shadow-md"
+                                className="w-8 h-8 rounded-lg bg-white flex items-center justify-center transition-all duration-300 hover:scale-115 hover:-translate-y-0.5 focus:scale-115 outline-none shadow-md"
                                 aria-label={link.name}
                                 title={link.name}
                             >
@@ -123,29 +119,30 @@ const Hero = ({ data }: HeroProps) => {
                             </a>
                         ))}
                     </div>
-                </div>
+                </SpotlightCard>
 
                 {/* 4. Quick Actions Card */}
-                <div className="md:col-span-2 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 backdrop-blur-sm relative overflow-hidden flex items-center gap-4">
-
-
-                    <Link
-                        href="/blog"
-                        className="relative z-10 flex-1 bg-neutral-100 text-neutral-950 font-bold py-3 px-6 rounded-2xl text-center hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] active:scale-95 uppercase text-sm tracking-widest"
-                    >
-                        Read Blog
-                    </Link>
-                    <a
-                        href={`mailto:${data.contact.email}`}
-                        className="relative z-10 flex-1 bg-neutral-800/50 text-white font-bold py-3 px-6 rounded-2xl text-center border border-white/10 hover:bg-neutral-800 transition-all duration-300 active:scale-95 uppercase text-sm tracking-widest"
-                    >
-                        Contact Me
-                    </a>
-                </div>
+                <SpotlightCard immediate delay={0.22} className="md:col-span-2 bg-neutral-900/50 border border-white/5 hover:border-white/15 rounded-3xl p-6 backdrop-blur-sm flex items-center gap-4 transition-colors">
+                    <Magnetic className="relative z-10 flex-1 flex">
+                        <Link
+                            href="/blog"
+                            className="w-full bg-neutral-100 text-neutral-950 font-bold py-3 px-6 rounded-2xl text-center hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] active:scale-95 uppercase text-sm tracking-widest"
+                        >
+                            Read Blog
+                        </Link>
+                    </Magnetic>
+                    <Magnetic className="relative z-10 flex-1 flex">
+                        <a
+                            href={`mailto:${data.contact.email}`}
+                            className="w-full bg-neutral-800/50 text-white font-bold py-3 px-6 rounded-2xl text-center border border-white/10 hover:bg-neutral-800 transition-all duration-300 active:scale-95 uppercase text-sm tracking-widest"
+                        >
+                            Contact Me
+                        </a>
+                    </Magnetic>
+                </SpotlightCard>
 
                 {/* 5. Description Card */}
-                <div className="md:col-span-4 bg-neutral-900/50 border border-white/5 rounded-3xl p-6 md:p-8 backdrop-blur-sm relative overflow-hidden group">
-
+                <SpotlightCard immediate delay={0.28} className="md:col-span-4 bg-neutral-900/50 border border-white/5 hover:border-white/15 rounded-3xl p-6 md:p-8 backdrop-blur-sm group transition-colors">
                     <div className="relative z-10 space-y-3 text-sm md:text-base lg:text-lg font-mono leading-relaxed text-white">
                         {(data.about.description || "").split('\n\n').map((paragraph: string, idx: number) => (
                             <p key={idx} className="leading-relaxed">
@@ -153,7 +150,7 @@ const Hero = ({ data }: HeroProps) => {
                             </p>
                         ))}
                     </div>
-                </div>
+                </SpotlightCard>
 
             </div>
 

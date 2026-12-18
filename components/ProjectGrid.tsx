@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ArrowUpRight, Github, Youtube } from 'lucide-react';
 import { getTechIcon } from '../utils/techIcons';
+import { Reveal } from './MotionPrimitives';
 
 export interface ProjectItem {
   id: number;
@@ -118,13 +119,13 @@ function InterlockingPair({
     <div className="grid grid-cols-1 sm:grid-cols-[46%_54%] sm:grid-rows-[auto_1fr_auto] h-full">
       {/* Top-Left: Top Project Image */}
       <div className="sm:col-start-1 sm:row-start-1 p-5 sm:pr-4 sm:pb-4 border-b border-white/10 flex items-start">
-        <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-950 border border-white/10">
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-950 border border-white/10 group/img">
           <Image
             src={top.image || 'https://placehold.co/800x500/1a1a1a/FFF?text=Project'}
             alt={top.title}
             fill
             sizes="(max-width: 640px) 100vw, 280px"
-            className="object-cover object-top"
+            className="object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-105"
             priority={priorityTop}
           />
         </div>
@@ -162,13 +163,13 @@ function InterlockingPair({
 
       {/* Bottom-Right (row 3): Bottom Project Image */}
       <div className="sm:col-start-2 sm:row-start-3 p-5 sm:pl-4 sm:pt-4 flex items-end">
-        <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-950 border border-white/10">
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-950 border border-white/10 group/img">
           <Image
             src={bottom.image || 'https://placehold.co/800x500/1a1a1a/FFF?text=Project'}
             alt={bottom.title}
             fill
             sizes="(max-width: 640px) 100vw, 280px"
-            className="object-cover object-top"
+            className="object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-105"
           />
         </div>
       </div>
@@ -191,9 +192,10 @@ export default function ProjectGrid({ projects }: { projects: ProjectItem[] }) {
   return (
     <div className="space-y-6">
       {blocks.map((block, bIdx) => (
-        <div
+        <Reveal
           key={block.leftTop.slug}
-          className="bg-neutral-900/40 border border-white/10 rounded-3xl overflow-hidden"
+          delay={bIdx * 0.08}
+          className="bg-neutral-900/40 border border-white/10 hover:border-white/20 rounded-3xl overflow-hidden transition-colors"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
             <InterlockingPair
@@ -209,7 +211,7 @@ export default function ProjectGrid({ projects }: { projects: ProjectItem[] }) {
               />
             )}
           </div>
-        </div>
+        </Reveal>
       ))}
     </div>
   );

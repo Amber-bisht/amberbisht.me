@@ -1,5 +1,6 @@
 import { getTechIcon } from '../utils/techIcons';
 import { Calendar, ExternalLink } from 'lucide-react';
+import { SpotlightCard } from './MotionPrimitives';
 
 interface ExperienceItem {
   id: number;
@@ -32,14 +33,15 @@ const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
-      {cells.map(({ item: exp, span }) => {
+      {cells.map(({ item: exp, span }, idx) => {
         const isOngoing = exp.duration === 'Ongoing' || exp.endtime === 'Present';
         const techList = exp['tech used'] || [];
 
         return (
-          <div
+          <SpotlightCard
             key={exp.id}
-            className={`${span} bg-neutral-900/50 border border-white/10 hover:border-white/20 rounded-3xl p-5 md:p-6 flex flex-col justify-between relative overflow-hidden transition-colors`}
+            delay={idx * 0.06}
+            className={`${span} bg-neutral-900/50 border border-white/10 hover:border-white/20 rounded-3xl p-5 md:p-6 flex flex-col justify-between transition-colors`}
           >
               {isOngoing && (
                 <div
@@ -105,7 +107,7 @@ const Experience = ({ experiences }: { experiences: ExperienceItem[] }) => {
                   )}
                 </div>
               )}
-            </div>
+            </SpotlightCard>
           );
         })}
     </div>

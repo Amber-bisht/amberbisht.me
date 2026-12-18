@@ -67,6 +67,7 @@ import {
 } from 'react-icons/fa';
 import { GiRabbit } from 'react-icons/gi';
 import Image from 'next/image';
+import { SpotlightCard } from './MotionPrimitives';
 
 const CustomAntigravityIcon = (props: any) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 24 24" {...props}>
@@ -277,7 +278,7 @@ const TechStack = ({ data }: TechStackProps) => {
                     return (
                         <div
                             key={tech.name}
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 mr-2 mb-2 rounded-lg border border-white/10 bg-white/5 transition-colors align-top relative ${tech.blur ? 'opacity-40 grayscale blur-[1px]' : ''}`}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 mr-2 mb-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/25 hover:-translate-y-0.5 transition-all duration-200 align-top relative ${tech.blur ? 'opacity-40 grayscale blur-[1px]' : ''}`}
                         >
                             <Icon
                                 className={`text-sm ${techData.className || ''}`}
@@ -303,21 +304,21 @@ const TechStack = ({ data }: TechStackProps) => {
     return (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
             {/* Full Stack Card - TOP FULL WIDTH */}
-            <div className="md:col-span-12 bg-neutral-900/50 border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden">
+            <SpotlightCard delay={0.04} className="md:col-span-12 bg-neutral-900/50 border border-white/10 hover:border-white/20 rounded-3xl p-5 md:p-6 transition-colors">
                 <div className="absolute top-0 right-0 w-56 h-56 bg-makima-red/5 blur-[80px] rounded-full pointer-events-none -mr-16 -mt-16" />
                 {renderInlineSection('Full Stack', data.fullStack)}
-            </div>
+            </SpotlightCard>
 
             {/* AI Card - BOTTOM LEFT (WIDER: 8 COLS) */}
             {data.ai && (
-                <div className="md:col-span-8 bg-neutral-900/50 border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden">
+                <SpotlightCard delay={0.1} className="md:col-span-8 bg-neutral-900/50 border border-white/10 hover:border-white/20 rounded-3xl p-5 md:p-6 transition-colors">
                     <div className="absolute top-0 left-0 w-72 h-72 bg-makima-red/5 blur-[90px] rounded-full pointer-events-none -ml-24 -mt-24" />
                     {renderInlineSection('GEN AI & AI TOOLS', data.ai)}
-                </div>
+                </SpotlightCard>
             )}
 
             {/* DevOps Card - BOTTOM RIGHT (4 COLS) */}
-            <div className="md:col-span-4 bg-neutral-900/50 border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden">
+            <SpotlightCard delay={0.16} className="md:col-span-4 bg-neutral-900/50 border border-white/10 hover:border-white/20 rounded-3xl p-5 md:p-6 transition-colors">
                 <div className="relative z-10">
                     <div className="flex items-center gap-2 mb-3">
                         <div className="w-1 h-5 bg-makima-red rounded-full" />
@@ -325,7 +326,7 @@ const TechStack = ({ data }: TechStackProps) => {
                     </div>
                     {renderTechGrid(data.devOpsLearning)}
                 </div>
-            </div>
+            </SpotlightCard>
         </div>
     );
 };
