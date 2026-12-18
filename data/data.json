@@ -2,8 +2,8 @@
     "about": {
         "name": "Amber Bisht",
         "gender": "Male",
-        "title": "Full-Stack Engineer | Backend Systems | Cloud Infrastructure",
-        "description": "I'm someone who can single-handedly manage the server, code, product, and UI. Throw anything at me \u2014 I can deep-dive into it and fix every bit.\n\nI love working with AI \u2014 yup, I read every line of its thinking lol.\n\nMy primary stack is Next.js, Bun, TypeScript, PostgreSQL, Docker, and AWS \u2014 still exploring every new tech and field.\n\nI'm interested in backend-heavy SDE roles where I can work on difficult engineering problems rather than spending six hours figuring out how to center a div lol.",
+        "title": "AI Engineer - Software Developer - Full Stack",
+        "description": "I'm a builder who can single-handedly own the AI pipeline, backend systems, product, and UI. Throw any broken system or wild idea at me — I can deep-dive into it and ship every bit.\n\nI love working with AI — yup, I actually read every line of its thinking lol.\n\nMy primary stack is Next.js, Bun, TypeScript, PostgreSQL, Docker, AWS, and modern AI/agent stacks — always exploring what's next.\n\nI'm interested in AI Engineer and backend-heavy full-stack roles where I can tackle real engineering problems instead of spending six hours centering a div lol.",
         "location": "Uttarakhand, IND",
         "image": "/amberbisht.webp",
         "fallbackRepos": 33,

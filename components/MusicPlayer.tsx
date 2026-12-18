@@ -35,6 +35,9 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
     const playerRef = useRef<any>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const observerRef = useRef<IntersectionObserver | null>(null);
+    const pendingPlayRef = useRef(false);
+    const loadYTRef = useRef<(() => void) | null>(null);
+    const ytRequestedRef = useRef(false);
 
     useEffect(() => {
         if (isGlobal) console.log('Global MusicPlayer mounted');
@@ -147,10 +150,23 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                         window.dispatchEvent(new CustomEvent('music-status-update', { 
                             detail: { isPlayerReady: true } 
                         }));
+                        if (pendingPlayRef.current) {
+                            pendingPlayRef.current = false;
+                            setIsBuffering(true);
+                            event.target.playVideo();
+                        }
                     },
                     onStateChange: (event: any) => {
-                        setIsPlaying(event.data === 1);
-                        setIsBuffering(event.data === 3);
+                        if (event.data === 1) {
+                            setIsPlaying(true);
+                            setIsBuffering(false);
+                        } else if (event.data === 3) {
+                            setIsPlaying(false);
+                            setIsBuffering(true);
+                        } else if (event.data === 2 || event.data === 0 || event.data === 5) {
+                            setIsPlaying(false);
+                            setIsBuffering(false);
+                        }
                         if (event.data === 0) handleNext();
                     }
                 }
@@ -158,6 +174,8 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
         };
 
         const loadYT = () => {
+            if (ytRequestedRef.current) return;
+            ytRequestedRef.current = true;
             if (!window.YT) {
                 const tag = document.createElement('script');
                 tag.src = 'https://www.youtube.com/iframe_api';
@@ -168,6 +186,8 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                 initializePlayer();
             }
         };
+
+        loadYTRef.current = loadYT;
 
         // Defer YouTube loading to improve LCP
         const timer = setTimeout(loadYT, 2000);
@@ -288,10 +308,27 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
         if (isGlobal) {
             const handleCommand = (e: any) => {
                 const { action } = e.detail;
-                if (!isPlayerReady || !playerRef.current) return;
+                if (!isPlayerReady || !playerRef.current) {
+                    if (action === 'play') {
+                        pendingPlayRef.current = true;
+                        setIsBuffering(true);
+                        loadYTRef.current?.();
+                    } else if (action === 'pause') {
+                        pendingPlayRef.current = false;
+                        setIsBuffering(false);
+                    }
+                    return;
+                }
                 switch (action) {
-                    case 'play': playerRef.current.playVideo(); break;
-                    case 'pause': playerRef.current.pauseVideo(); break;
+                    case 'play':
+                        setIsBuffering(true);
+                        playerRef.current.playVideo();
+                        break;
+                    case 'pause':
+                        pendingPlayRef.current = false;
+                        setIsBuffering(false);
+                        playerRef.current.pauseVideo();
+                        break;
                     case 'next': handleNext(); break;
                     case 'prev': handlePrev(); break;
                 }
@@ -321,6 +358,7 @@ const MusicPlayer = ({ tracks, isGlobal = false }: MusicPlayerProps) => {
                 detail: { 
                     title: currentTrack.title, 
                     artist: currentTrack.artist,
+                    videoId: currentTrack.videoId,
                     isPlaying,
                     progress,
                     currentTime,

@@ -271,14 +271,6 @@ export default function FooterCrowd() {
         AMBER.
       </span>
       <canvas ref={backCanvasRef} className="footer-crowd-layer footer-crowd-back" aria-hidden="true" />
-      <img
-        className="footer-crowd-portrait"
-        src="/footer/portrait.webp"
-        alt=""
-        width={375}
-        height={500}
-        loading="lazy"
-      />
       <canvas ref={frontCanvasRef} className="footer-crowd-layer footer-crowd-front" aria-hidden="true" />
     </button>
   );
